@@ -1,6 +1,6 @@
 import { z } from 'zod';
 import { locations, practitioners, services } from '@/data/catalog';
-import { connect, toApiError, transaction, type Sql, type Tx } from './db';
+import { connect, errorCode, toApiError, transaction, type Sql, type Tx } from './db';
 import type { Env } from './env';
 import { ApiError } from './errors';
 import {
@@ -483,7 +483,13 @@ async function enforceLimit(request: Request, env: Env, sql: Sql, limit: Limit) 
   const bucket = `${limit}:${await sha256(`${env.RATE_LIMIT_SALT}|${address}`)}`;
   const [hits, window] = LIMITS[limit];
   const allowed = hits * (Number(env.RATE_LIMIT_SCALE) || 1);
-  const [row] = await sql`select velora.hit_rate_limit(${bucket}, ${allowed}, ${window}::interval) as ok`;
+  const [row] =
+    await sql`select velora.hit_rate_limit(${bucket}, ${allowed}, ${window}::interval) as ok`.catch(
+      (error: unknown) => {
+        // The first statement opens the connection. In Workers a refused socket has no error code.
+        throw errorCode(error) ? error : new ApiError('SERVICE_UNAVAILABLE');
+      },
+    );
   if (!row?.ok) throw new ApiError('RATE_LIMITED');
 }
 
