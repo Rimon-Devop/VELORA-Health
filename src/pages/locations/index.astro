@@ -1,0 +1,59 @@
+---
+import LocationCard from '@/components/LocationCard.astro';
+import { locations, practitionersAtLocation, servicesAtLocation } from '@/data/catalog';
+import Site from '@/layouts/Site.astro';
+---
+
+<Site
+  title="Locations"
+  description="Two fictional VELORA clinics: departments, example hours and demo appointment times."
+>
+  <div class="wrap">
+    <header class="page-head">
+      <h1 class="display-1">
+        Two spaces.
+        <br />
+        <em>One experience.</em>
+      </h1>
+      <p class="lede">Explore each fictional clinic's departments and appointment availability.</p>
+    </header>
+    <div class="grid">
+      {locations.map((location) => (
+        <div>
+          <LocationCard location={location} heading="h2" />
+          <dl class="facts">
+            <div>
+              <dt>Departments</dt>
+              <dd>
+                {servicesAtLocation(location.id)
+                  .map((s) => s.title)
+                  .join(', ')}
+              </dd>
+            </div>
+            <div>
+              <dt>Practitioners</dt>
+              <dd>{practitionersAtLocation(location.id).length}</dd>
+            </div>
+          </dl>
+        </div>
+      ))}
+    </div>
+  </div>
+</Site>
+
+<style>
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px 32px;
+    padding-bottom: 100px;
+  }
+  .facts {
+    border-top: 0;
+  }
+  @media (max-width: 800px) {
+    .grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

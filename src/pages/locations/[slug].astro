@@ -1,0 +1,210 @@
+---
+import BookingBand from '@/components/BookingBand.astro';
+import Icon from '@/components/Icon.astro';
+import PersonCard from '@/components/PersonCard.astro';
+import Photo from '@/components/Photo.astro';
+import {
+  locationHours,
+  locations,
+  practitionersAtLocation,
+  servicesAtLocation,
+  type Location,
+} from '@/data/catalog';
+import Site from '@/layouts/Site.astro';
+
+export function getStaticPaths() {
+  return locations.map((location) => ({ params: { slug: location.id }, props: { location } }));
+}
+interface Props {
+  location: Location;
+}
+const { location } = Astro.props;
+const hours = locationHours(location.id);
+const interiors =
+  location.id === 'north-quarter'
+    ? [
+        { id: 'A02', alt: 'North Quarter reception with a curved limestone desk under an oak-slatted wall' },
+        { id: 'A04', alt: 'Bright corridor with oak doors, a handrail and a green bench' },
+      ]
+    : [{ id: 'A13', alt: 'Garden Quarter reception with a fluted oak desk and a wall of garden windows' }];
+---
+
+<Site title={location.name} description={`${location.intro} No real address.`}>
+  <div class="wrap">
+    <header class="head">
+      <div>
+        <a class="text-link" href="/locations">
+          <Icon name="arrow-left" /> All locations
+        </a>
+        <h1 class="display-1">{location.name}</h1>
+      </div>
+      <div>
+        <p class="lede">{location.intro}</p>
+        <a class="btn" href={`/book?location=${location.id}`}>
+          View {location.name} appointments <Icon name="arrow-out" />
+        </a>
+      </div>
+    </header>
+  </div>
+  <div class="exterior">
+    <Photo id={location.image} alt={location.imageAlt} sizes="100vw" priority />
+  </div>
+  <div class="wrap">
+    <section class="section details">
+      <div>
+        <h2 class="display-2">{location.headline}</h2>
+      </div>
+      <div>
+        <h3>Departments here</h3>
+        <ul class="departments">
+          {servicesAtLocation(location.id).map((service) => (
+            <li>
+              <a href={`/services/${service.id}`}>
+                {service.title} <Icon name="arrow-right" />
+              </a>
+            </li>
+          ))}
+        </ul>
+        <h3>Example hours</h3>
+        <table>
+          <thead class="sr-only">
+            <tr>
+              <th>Day</th>
+              <th>Hours</th>
+            </tr>
+          </thead>
+          <tbody>
+            {hours.map(({ day, hours }) => (
+              <tr>
+                <th scope="row">{day}</th>
+                <td>{hours ?? 'Closed'}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+        <p class="small">
+          Taken from the demo practitioner schedule, in clinic local time. This clinic is fictional and has no
+          address or telephone number.
+        </p>
+      </div>
+    </section>
+    <div class:list={['interiors', { pair: interiors.length > 1 }]}>
+      {interiors.map((image) => (
+        <div>
+          <Photo id={image.id} alt={image.alt} sizes="(max-width: 800px) 90vw, 60vw" />
+        </div>
+      ))}
+    </div>
+    <section class="section" aria-labelledby="team">
+      <h2 class="display-2" id="team">
+        The {location.name} team
+      </h2>
+      <div class="people">
+        {practitionersAtLocation(location.id).map((person) => (
+          <PersonCard person={person} />
+        ))}
+      </div>
+    </section>
+  </div>
+  <BookingBand
+    title="Planning a first visit?"
+    text="See how arrival works in the demo and what your booking reference is for."
+    href="/your-visit"
+    action="Prepare for your visit"
+  />
+</Site>
+
+<style>
+  .head {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 6%;
+    align-items: end;
+    padding-block: 42px 44px;
+  }
+  .head .text-link {
+    margin-bottom: 16px;
+  }
+  .head .btn {
+    margin-top: 24px;
+  }
+  .exterior {
+    height: clamp(300px, 44vw, 660px);
+    overflow: hidden;
+    background: var(--stone);
+  }
+  .details {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8%;
+  }
+  .departments {
+    margin: 10px 0 40px;
+    border-top: 1px solid var(--line);
+  }
+  .departments a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 58px;
+    border-bottom: 1px solid var(--line);
+    font-family: var(--serif);
+    font-size: 27px;
+    line-height: 1.1;
+    text-decoration: none;
+  }
+  .departments a:hover {
+    color: var(--primary);
+  }
+  table {
+    width: 100%;
+    margin: 10px 0 16px;
+    border-collapse: collapse;
+    font-variant-numeric: tabular-nums;
+  }
+  th,
+  td {
+    padding: 10px 0;
+    border-bottom: 1px solid var(--line);
+    text-align: left;
+    font-weight: 400;
+  }
+  th {
+    width: 45%;
+    font-weight: 700;
+  }
+  .small {
+    font-size: 14px;
+  }
+  .interiors {
+    display: grid;
+    gap: 24px;
+  }
+  .interiors > div {
+    height: clamp(300px, 46vw, 640px);
+    overflow: hidden;
+  }
+  .interiors.pair {
+    grid-template-columns: 1fr 1.12fr;
+  }
+  .interiors.pair > div {
+    height: clamp(280px, 34vw, 480px);
+  }
+  .section > .display-2 {
+    margin-bottom: 36px;
+  }
+  @media (max-width: 800px) {
+    .head,
+    .details,
+    .interiors.pair {
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+    .head {
+      padding-block: 20px 28px;
+    }
+    .head .btn {
+      width: 100%;
+    }
+  }
+</style>
