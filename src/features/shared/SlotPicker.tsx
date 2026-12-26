@@ -80,9 +80,12 @@ export function SlotPicker({ source, filter, date, onDate, selected, onSelect, p
     (d, i) => i < 5 || counts.has(d),
   );
   const oneClinic = new Set(data.slots.map((s) => s.locationId)).size < 2 && Boolean(filter.location);
+  // While another day loads, the previous day's times must not appear under its heading.
+  const stale = data.date !== activeDate;
+  const slots = stale ? [] : data.slots;
   const groups = [
-    { label: 'Morning', slots: data.slots.filter((s) => minuteOfDay(s.startAt) < 720) },
-    { label: 'Afternoon', slots: data.slots.filter((s) => minuteOfDay(s.startAt) >= 720) },
+    { label: 'Morning', slots: slots.filter((s) => minuteOfDay(s.startAt) < 720) },
+    { label: 'Afternoon', slots: slots.filter((s) => minuteOfDay(s.startAt) >= 720) },
   ].filter((group) => group.slots.length > 0);
 
   return (
@@ -132,9 +135,10 @@ export function SlotPicker({ source, filter, date, onDate, selected, onSelect, p
       </div>
 
       {activeDate && (
-        <fieldset className="times" disabled={loading}>
+        <fieldset className="times">
           <legend>{formatDay(dayInstant(activeDate))}, clinic local time (Europe/Amsterdam)</legend>
-          {groups.length === 0 && !loading && (
+          {stale && <p role="status">Loading times…</p>}
+          {groups.length === 0 && !stale && !loading && (
             <p role="status">No free times are left on this day. Choose another date.</p>
           )}
           {groups.map((group) => (

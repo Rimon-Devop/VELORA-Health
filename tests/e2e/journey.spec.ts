@@ -21,8 +21,7 @@ test('a booking is stored, checked in by staff and seen by the visitor', async (
   await expect(page.getByText('can no longer be changed')).toBeVisible();
 });
 
-test('a booking can be made with the keyboard alone', async ({ page, isMobile }) => {
-  test.skip(isMobile);
+test('a booking can be made with the keyboard alone', async ({ page }) => {
   await page.goto('/book');
   const press = async (key: string, times = 1) => {
     for (let i = 0; i < times; i++) await page.keyboard.press(key);
