@@ -89,7 +89,8 @@ describe('workspace isolation', () => {
     expect(await client.refused('GET', '/contacts')).toBe('401 SESSION_EXPIRED');
     expect(await client.call('GET', '/demo/session')).toEqual({ session: null });
     await app`select velora.clean_up(100)`;
-    expect(await admin`select 1 from velora.workspaces where id = ${ws}`).toHaveLength(0);
+    // Another request may already be removing it and hold the lock, so wait for the row to go.
+    await expect.poll(() => admin`select 1 from velora.workspaces where id = ${ws}`).toHaveLength(0);
     expect(await admin`select 1 from velora.workspaces where kind = 'staff'`).not.toHaveLength(0);
   });
 });
