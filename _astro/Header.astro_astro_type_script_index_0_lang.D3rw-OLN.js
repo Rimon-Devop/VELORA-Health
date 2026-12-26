@@ -1,0 +1,1 @@
+var e=document.querySelector(`[data-menu]`);if(e){let t=e.querySelector(`summary`);document.addEventListener(`keydown`,n=>{n.key===`Escape`&&e.open&&(e.open=!1,t?.focus())}),document.addEventListener(`click`,t=>{e.open&&!e.contains(t.target)&&(e.open=!1)}),e.addEventListener(`focusout`,t=>{t.relatedTarget&&!e.contains(t.relatedTarget)&&(e.open=!1)})}

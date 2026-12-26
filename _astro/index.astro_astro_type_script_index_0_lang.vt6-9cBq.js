@@ -1,0 +1,1 @@
+var e=document.querySelector(`[data-services]`),t=[...e?.querySelectorAll(`button[data-service]`)??[]],n=[...e?.querySelectorAll(`[data-feature]`)??[]];for(let e of t)e.addEventListener(`click`,()=>{for(let n of t)n.setAttribute(`aria-pressed`,String(n===e));for(let t of n)t.hidden=t.dataset.feature!==e.dataset.service});
