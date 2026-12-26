@@ -21,6 +21,9 @@ jobs:
       - run: npm run build
       - run: npm run db:start && npm run setup
       - run: npm test
+      # The published site in the root folder must come from this source.
+      - run: npm run publish:pages
+      - run: git status --porcelain -- . ':!database' | tee /tmp/changes && test ! -s /tmp/changes
 
   browser:
     runs-on: ubuntu-latest
@@ -49,6 +52,8 @@ jobs:
       - run: npm run db:start
       - run: npx playwright install --with-deps ${{ matrix.engine }}
       - run: npm run test:e2e -- ${{ matrix.projects }}
+      - run: npm run build:pages
+      - run: npm run test:pages -- ${{ matrix.projects }}
       - uses: actions/upload-artifact@v5
         if: failure()
         with:

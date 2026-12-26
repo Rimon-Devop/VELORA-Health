@@ -5,7 +5,21 @@ import globals from 'globals';
 import tseslint from 'typescript-eslint';
 
 export default defineConfig(
-  { ignores: ['dist', '.astro', '.local', '.wrangler', 'node_modules', 'playwright-report', 'test-results'] },
+  {
+    ignores: [
+      'dist',
+      'dist-pages',
+      // Published site, written by scripts/publish-pages.mjs.
+      '_astro',
+      'database-worker.js',
+      '.astro',
+      '.local',
+      '.wrangler',
+      'node_modules',
+      'playwright-report',
+      'test-results',
+    ],
+  },
   ...tseslint.configs.recommended,
   ...astro.configs['flat/recommended'],
   {

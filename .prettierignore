@@ -6,3 +6,14 @@ package-lock.json
 public
 supabase/seed.sql
 docs/spec
+dist-pages
+
+# Published site in the root folder, written by scripts/publish-pages.mjs
+/*.html
+/_astro
+/database-worker.js
+/appointment
+/locations
+/practitioners
+/services
+/staff
