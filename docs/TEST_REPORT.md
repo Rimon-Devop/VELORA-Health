@@ -14,7 +14,7 @@ The same checks run on GitHub for every push: [workflow runs](https://github.com
 | Unit                            | `npm run test:unit`                | 8 of 8 passed                                                                                                     |
 | API and SQL on PostgreSQL       | `npm run test:db`                  | 38 of 38 passed                                                                                                   |
 | Browser, 1440 and 390 px        | `npm run test:e2e`                 | 56 of 56 passed                                                                                                   |
-| Browser edition, Chromium       | `npm run test:pages`               | 45 of 45 passed                                                                                                   |
+| Browser edition, Chromium       | `npm run test:pages`               | 46 of 46 passed                                                                                                   |
 | Firefox and WebKit journeys     | GitHub workflow                    | 23 of 23 passed in each, [run 51895305749](https://github.com/Rimon-Devop/VELORA-Health/actions/runs/51895305749) |
 | Clean checkout                  | `npm ci`, build, types, lint, unit | Passed locally and on GitHub                                                                                      |
 | Known vulnerabilities           | `npm audit`                        | 0 found                                                                                                           |
@@ -33,7 +33,7 @@ The same checks run on GitHub for every push: [workflow runs](https://github.com
 - **Links:** every internal link and asset on every page.
 - **Without JavaScript:** public pages stay readable.
 
-The browser edition runs the same tests, except the 8 that need HTTP responses, cookies or staff accounts. It adds four: bookings survive a restart of the database, a failed database download shows an error and can be retried, information pages do not download the database, and the privacy and staff pages describe this edition.
+The browser edition runs the same tests, except the 8 that need HTTP responses, cookies or staff accounts. It adds five: bookings survive a restart of the database, a damaged database is replaced, a failed database download shows an error and can be retried, information pages do not download the database, and the privacy and staff pages describe this edition.
 
 ## Checked by hand
 
