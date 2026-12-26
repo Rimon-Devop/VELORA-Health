@@ -170,30 +170,34 @@ test('reset replaces the workspace after confirmation', async ({ page }) => {
 
 test.describe('offline', () => {
   test.use({ allowConsole: /ERR_INTERNET|Failed to load|NetworkError|offline|access control/i });
-  test('a week that cannot be loaded is not shown as empty', async ({ page, context }) => {
-    await startSimulation(page);
-    await page.goto('/staff/calendar');
-    await expect(page.locator('.cal-grid, .agenda').first()).toBeVisible();
-    await context.setOffline(true);
-    await page.getByRole('button', { name: 'Next week' }).click();
-    await expect(page.getByRole('alert')).toBeVisible();
-    await expect(page.locator('.cal-grid, .agenda')).toHaveCount(0);
-    await context.setOffline(false);
-    await page.getByRole('alert').getByRole('button').click();
-    await expect(page.locator('.cal-grid, .agenda').first()).toBeVisible();
-  });
+  test(
+    'a week that cannot be loaded is not shown as empty',
+    { tag: '@hosted' },
+    async ({ page, context }) => {
+      await startSimulation(page);
+      await page.goto('/staff/calendar');
+      await expect(page.locator('.cal-grid, .agenda').first()).toBeVisible();
+      await context.setOffline(true);
+      await page.getByRole('button', { name: 'Next week' }).click();
+      await expect(page.getByRole('alert')).toBeVisible();
+      await expect(page.locator('.cal-grid, .agenda')).toHaveCount(0);
+      await context.setOffline(false);
+      await page.getByRole('alert').getByRole('button').click();
+      await expect(page.locator('.cal-grid, .agenda').first()).toBeVisible();
+    },
+  );
 });
 
 test.describe('without JavaScript', () => {
   test.use({ javaScriptEnabled: false });
-  test('the login form cannot put a password in the address', async ({ page }) => {
+  test('the login form cannot put a password in the address', { tag: '@hosted' }, async ({ page }) => {
     await page.goto('/staff/login');
     await expect(page.getByRole('button', { name: 'Sign in' })).toBeDisabled();
     await expect(page.locator('.login-form')).toHaveAttribute('method', 'post');
   });
 });
 
-test.describe('authorized access', () => {
+test.describe('authorized access', { tag: '@hosted' }, () => {
   test.use({ allowConsole: /status of (401|403)/ });
 
   test('is refused with a wrong password and without a session', async ({ page }) => {

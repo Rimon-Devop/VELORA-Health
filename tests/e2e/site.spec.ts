@@ -110,7 +110,7 @@ test.describe('without JavaScript', () => {
   });
 });
 
-test('pages are not indexable and carry security headers', async ({ request }) => {
+test('pages are not indexable and carry security headers', { tag: '@hosted' }, async ({ request }) => {
   const response = await request.get('/');
   expect(await response.text()).toContain('noindex');
   expect(response.headers()).toMatchObject({

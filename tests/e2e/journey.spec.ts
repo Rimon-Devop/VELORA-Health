@@ -106,7 +106,7 @@ test.describe('problems', () => {
     await expect(page.locator('.confirmation')).toContainText(`, ${next} (`);
   });
 
-  test('a lost response can be retried without a second booking', async ({ page }) => {
+  test('a lost response can be retried without a second booking', { tag: '@hosted' }, async ({ page }) => {
     await selectFirstTime(page, 'dental-care');
     // The server stores the booking, but the answer never arrives.
     await page.route(
@@ -127,7 +127,7 @@ test.describe('problems', () => {
     await expect(page.locator('.appointment-list li')).toHaveCount(1);
   });
 
-  test('an unavailable backend never looks like a booking', async ({ page }) => {
+  test('an unavailable backend never looks like a booking', { tag: '@hosted' }, async ({ page }) => {
     await selectFirstTime(page, 'dental-care');
     await page.route('**/api/appointments', (route) =>
       route.fulfill({ status: 503, json: { error: { code: 'SERVICE_UNAVAILABLE', message: 'x' } } }),
@@ -137,7 +137,7 @@ test.describe('problems', () => {
     await expect(page.locator('.booking-summary')).toContainText('Dental Care');
   });
 
-  test('an expired session offers a new demo', async ({ page, context }) => {
+  test('an expired session offers a new demo', { tag: '@hosted' }, async ({ page, context }) => {
     await selectFirstTime(page, 'dental-care');
     await context.clearCookies();
     await page.getByRole('button', { name: 'Confirm demo booking' }).click();
