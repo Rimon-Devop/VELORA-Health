@@ -18,4 +18,4 @@ Short records of choices that are not obvious from the code.
 14. **Early check-in in the simulation only.** Visitors can follow a future booking to the end. Authorized staff can check in only on the day.
 15. **Default profile without example bookings.** Otherwise a visitor's first choice could clash with a random example.
 16. **Overrides for `css-select`, `css-what` and `domutils`.** They are used only by an SVG optimizer in the build. The overrides replace versions with known advisories. Remove them when `svgo` updates.
-17. **Work is on `claude/eloquent-bohr-vex86q`.** The project brief prefers `main`, but the working environment allowed pushes to this branch only. The owner can merge it.
+17. **Work is on a separate branch.** The project brief prefers `main`, but the working environment allowed pushes to this branch only. The owner can merge it.
