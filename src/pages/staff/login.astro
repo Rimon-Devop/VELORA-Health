@@ -1,6 +1,8 @@
 ---
+import { link } from '@/lib/url';
 import Login from '@/features/staff/Login';
 import Site from '@/layouts/Site.astro';
+import { BROWSER_EDITION } from '@/lib/edition';
 import '@/styles/app.css';
 ---
 
@@ -12,12 +14,19 @@ import '@/styles/app.css';
         This is separate from the public staff simulation. It opens a protected workspace for accounts that
         the project owner has added.
       </p>
-      <Login client:load />
+      {BROWSER_EDITION ? (
+        <p class="lede" data-no-login>
+          Sign-in is switched off on this website, because it runs without a server. The source code includes
+          it, together with setup instructions for a hosted version.
+        </p>
+      ) : (
+        <Login client:load />
+      )}
     </section>
     <aside>
       <h2>Just looking around?</h2>
       <p>The staff simulation shows the same screens with your own fictional data. No account is needed.</p>
-      <a class="btn btn--outline" href="/staff">
+      <a class="btn btn--outline" href={link('/staff')}>
         Open staff simulation
       </a>
     </aside>

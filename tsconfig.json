@@ -8,5 +8,5 @@
     "paths": { "@/*": ["./src/*"] }
   },
   "include": [".astro/types.d.ts", "**/*"],
-  "exclude": ["dist", "node_modules", ".local"]
+  "exclude": ["dist", "dist-pages", "_astro", "database-worker.js", "node_modules", ".local"]
 }

@@ -22,10 +22,12 @@
     "@astrojs/check": "0.9.12",
     "@axe-core/playwright": "4.14.1",
     "@cloudflare/workers-types": "5.20261223.1",
+    "@electric-sql/pglite": "0.6.4",
     "@playwright/test": "1.63.0",
     "@types/node": "26.6.12",
     "@types/react": "19.3.4",
     "@types/react-dom": "19.3.0",
+    "esbuild": "0.28.2",
     "eslint": "10.17.0",
     "eslint-plugin-astro": "3.2.3",
     "eslint-plugin-react-hooks": "7.1.1",
@@ -57,7 +59,11 @@
     "test:db": "vitest run --project db",
     "test:e2e": "playwright test",
     "screenshots": "node scripts/screenshots.mjs",
-    "pretest:e2e": "npm run setup"
+    "pretest:e2e": "npm run setup",
+    "build:pages": "node scripts/build-pages.mjs",
+    "preview:pages": "node scripts/serve-pages.mjs",
+    "publish:pages": "npm run build:pages && node scripts/publish-pages.mjs",
+    "test:pages": "playwright test -c playwright.pages.config.ts"
   },
   "overrides": {
     "css-select": "^7.0.0",

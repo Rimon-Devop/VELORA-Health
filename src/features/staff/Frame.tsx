@@ -1,6 +1,7 @@
+import { link } from '@/lib/url';
 import { createContext, useContext, useState, type ReactNode } from 'react';
 import { useLoad } from '@/features/shared/hooks';
-import { Problem } from '@/features/shared/ui';
+import { FirstLoad, Problem } from '@/features/shared/ui';
 import { api, codeOf, currentDemo, messageOf, setStaffMode, staffMode, startDemo } from '@/lib/api';
 import type { StaffSession } from '@/lib/api-types';
 import { roleLabel } from '@/lib/labels';
@@ -44,7 +45,7 @@ export function Frame({ title, intro, children }: { title: string; intro: string
       await api('/staff/logout', { method: 'POST', body: {} });
     } finally {
       setStaffMode('simulation');
-      window.location.assign('/staff/login');
+      window.location.assign(link('/staff/login'));
     }
   }
 
@@ -76,15 +77,13 @@ export function Frame({ title, intro, children }: { title: string; intro: string
       {data ? (
         <Session value={data}>{children}</Session>
       ) : loading ? (
-        <p className="loading" role="status">
-          Opening the workspace…
-        </p>
+        <FirstLoad>Opening the workspace…</FirstLoad>
       ) : ended ? (
         <section className="panel start">
           <h2>Your staff session has ended.</h2>
           <p>Sign in again, or leave authorized access and use the public simulation.</p>
           <div className="booking-actions">
-            <a className="btn" href="/staff/login">
+            <a className="btn" href={link('/staff/login')}>
               Sign in
             </a>
             <button

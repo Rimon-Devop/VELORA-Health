@@ -14,7 +14,7 @@ import {
   today,
 } from '@/lib/time';
 import { useLoad } from './hooks';
-import { Problem } from './ui';
+import { FirstLoad, Problem } from './ui';
 
 export interface SlotFilter {
   service: string;
@@ -56,12 +56,7 @@ export function SlotPicker({ source, filter, date, onDate, selected, onSelect, p
       </Problem>
     );
   }
-  if (!data)
-    return (
-      <p className="loading" role="status">
-        Loading available times…
-      </p>
-    );
+  if (!data) return <FirstLoad>Loading available times…</FirstLoad>;
   if (data.days.length === 0) {
     return (
       <div className="notice" role="status">

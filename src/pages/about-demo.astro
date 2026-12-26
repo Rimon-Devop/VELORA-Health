@@ -1,4 +1,6 @@
 ---
+import { BROWSER_EDITION } from '@/lib/edition';
+import { link } from '@/lib/url';
 import Icon from '@/components/Icon.astro';
 import Photo from '@/components/Photo.astro';
 import Site from '@/layouts/Site.astro';
@@ -36,6 +38,12 @@ import Site from '@/layouts/Site.astro';
         booking is committed, and two people cannot take the same slot. The staff simulation works on those
         same records.
       </p>
+      {BROWSER_EDITION && (
+        <p>
+          On this website that database runs inside your own browser, so every visitor has a separate copy.
+          The same code and the same database schema also run on a server.
+        </p>
+      )}
       <h2>What it is not</h2>
       <p>
         It is not a medical service, a patient record system or a compliance claim. It does not diagnose,
@@ -51,7 +59,7 @@ import Site from '@/layouts/Site.astro';
     <aside>
       <h2 class="display-3">See it working</h2>
       <p>The guided demo walks through a booking from both sides in a few minutes.</p>
-      <a class="btn" href="/demo">
+      <a class="btn" href={link('/demo')}>
         Open the guided demo <Icon name="arrow-right" />
       </a>
       <a class="text-link" href="https://github.com/Rimon-Devop/VELORA-Health">

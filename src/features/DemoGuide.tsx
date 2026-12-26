@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Dialog, Problem } from '@/features/shared/ui';
+import { Dialog, FirstLoad, Problem } from '@/features/shared/ui';
 import { useLoad } from '@/features/shared/hooks';
 import { api, currentDemo, messageOf, startDemo } from '@/lib/api';
 import { formatStamp } from '@/lib/time';
@@ -25,7 +25,7 @@ export default function DemoGuide() {
     }
   }
   if (error && !data) return <Problem onRetry={reload}>{messageOf(error)}</Problem>;
-  if (loading && !data) return <p className="loading">Looking for your demo workspace…</p>;
+  if (loading && !data) return <FirstLoad>Looking for your demo workspace…</FirstLoad>;
   return (
     <div className="demo-state">
       {problem && <Problem>{problem}</Problem>}

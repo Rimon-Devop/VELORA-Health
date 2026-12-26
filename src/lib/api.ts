@@ -1,3 +1,5 @@
+import { askBrowserDatabase } from '@/browser/client';
+import { BROWSER_EDITION } from './edition';
 import type { ApiErrorBody, DemoSession } from './api-types';
 
 export class ApiFailure extends Error {
@@ -21,13 +23,7 @@ export function setStaffMode(mode: 'authorized' | 'simulation') {
   else localStorage.removeItem(MODE_KEY);
 }
 
-type Query = Record<string, string | number | undefined | null>;
-export const withQuery = (path: string, query: Query) => {
-  const params = new URLSearchParams();
-  for (const [key, value] of Object.entries(query)) if (value) params.set(key, String(value));
-  const text = params.toString();
-  return text ? `${path}?${text}` : path;
-};
+export { withQuery } from './query';
 
 export async function api<T>(
   path: string,
@@ -37,34 +33,50 @@ export async function api<T>(
     signal,
   }: { method?: 'GET' | 'POST' | 'DELETE'; body?: unknown; signal?: AbortSignal } = {},
 ): Promise<T> {
-  const timeout = AbortSignal.timeout(15_000);
-  let response: Response;
+  // The browser edition downloads its database once, which takes longer on a slow connection.
+  const timeout = AbortSignal.timeout(BROWSER_EDITION ? 120_000 : 15_000);
+  const ending = signal ? AbortSignal.any([signal, timeout]) : timeout;
+  let status: number;
+  let data: unknown;
   try {
-    response = await fetch(`/api${path}`, {
-      method,
-      credentials: 'same-origin',
-      headers: {
-        'x-velora-mode': staffMode(),
-        ...(body === undefined ? {} : { 'content-type': 'application/json' }),
-      },
-      signal: signal ? AbortSignal.any([signal, timeout]) : timeout,
-      ...(body === undefined ? {} : { body: JSON.stringify(body) }),
-    });
+    if (BROWSER_EDITION) {
+      const call = {
+        method,
+        path,
+        mode: staffMode(),
+        ...(body === undefined ? {} : { body: JSON.stringify(body) }),
+      };
+      ({ status, data } = await askBrowserDatabase(call, ending));
+    } else {
+      const response = await fetch(`/api${path}`, {
+        method,
+        credentials: 'same-origin',
+        headers: {
+          'x-velora-mode': staffMode(),
+          ...(body === undefined ? {} : { 'content-type': 'application/json' }),
+        },
+        signal: ending,
+        ...(body === undefined ? {} : { body: JSON.stringify(body) }),
+      });
+      status = response.status;
+      data = await response.json().catch(() => null);
+    }
   } catch (error) {
     if (signal?.aborted) throw error;
     throw new ApiFailure(
       'NETWORK',
-      'The demo service could not be reached. Check your connection and try again.',
+      BROWSER_EDITION
+        ? 'The demo database could not start in this browser. Private windows can block it. Check your connection and try again.'
+        : 'The demo service could not be reached. Check your connection and try again.',
       0,
     );
   }
-  const data: unknown = await response.json().catch(() => null);
-  if (!response.ok) {
+  if (status < 200 || status > 299) {
     const problem = (data as ApiErrorBody | null)?.error;
     throw new ApiFailure(
       problem?.code ?? 'UNAVAILABLE',
       problem?.message ?? 'The demo booking service is temporarily unavailable.',
-      response.status,
+      status,
     );
   }
   return data as T;

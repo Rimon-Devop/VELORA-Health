@@ -1,7 +1,8 @@
-import { useEffect, useId, useRef, type ReactNode } from 'react';
+import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
 import { Icon } from '@/components/Icon';
 import type { ActivityEvent, AppointmentStatus, Notification } from '@/lib/api-types';
 import { actorLabel, describeEvent, kindLabel, stateLabel, statusLabel } from '@/lib/labels';
+import { BROWSER_EDITION } from '@/lib/edition';
 import { formatStamp } from '@/lib/time';
 
 /** Native modal dialog: the browser supplies the focus trap, Escape and focus return. */
@@ -53,6 +54,21 @@ export function Dialog({
 
 export function StatusBadge({ status }: { status: AppointmentStatus }) {
   return <span className={`status status--${status}`}>{statusLabel[status]}</span>;
+}
+
+/** A wait that includes the one-time database download in the browser edition. */
+export function FirstLoad({ children }: { children: string }) {
+  const [slow, setSlow] = useState(false);
+  useEffect(() => {
+    const timer = setTimeout(() => setSlow(BROWSER_EDITION), 1500);
+    return () => clearTimeout(timer);
+  }, []);
+  return (
+    <p className="loading" role="status">
+      {children}
+      {slow && ' The first visit downloads a small demo database (about 6 MB).'}
+    </p>
+  );
 }
 
 export function Problem({
