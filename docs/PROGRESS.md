@@ -2,9 +2,9 @@
 
 - **Last update:** 26 December 2026
 - **Repository:** Rimon-Devop/VELORA-Health
-- **Branch:** a separate working branch, not merged to `main`
-- **Current commit:** the latest commit on the branch (`git log -1`)
-- **Deployment:** not deployed. No Cloudflare or Supabase account was available
+- **Branch:** `main`
+- **Current commit:** the latest commit (`git log -1`)
+- **Deployment:** the browser edition is ready for GitHub Pages from `main`, `/ (root)`. The hosted version is not deployed
 
 ## Phases
 
@@ -29,8 +29,8 @@ All 22 supplied images decode and are in use as AVIF and WebP. A01 and A03 are 1
 
 ## Needs the owner
 
-1. Create or choose a Cloudflare and a Supabase account and follow [DEPLOYMENT.md](DEPLOYMENT.md).
-2. Decide whether to merge the branch into `main`.
+1. Switch on GitHub Pages, see [DEPLOYMENT.md](DEPLOYMENT.md).
+2. Optional: create a Cloudflare and a Supabase account for the hosted version.
 3. Record the walkthrough from [WALKTHROUGH.md](WALKTHROUGH.md).
 4. Optional: supply larger versions of A01 and A03.
 

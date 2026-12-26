@@ -27,7 +27,7 @@ The writing avoids claims. There are no reviews, statistics or certificates, sin
 
 ## Limits
 
-It is not deployed yet, no one with a disability has tested it, and it is not built for real patient data.
+The public site runs its database inside each visitor's browser; the version with a server is not deployed. No one with a disability has tested it, and it is not built for real patient data.
 
 ## Role
 

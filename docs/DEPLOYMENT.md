@@ -1,5 +1,27 @@
 # Deployment
 
+There are two ways to run VELORA online.
+
+## GitHub Pages, without a server
+
+The browser edition runs the API code and PostgreSQL inside the visitor's browser. It needs no account besides GitHub.
+
+1. In the repository settings, open **Pages**.
+2. Under **Build and deployment**, choose **Deploy from a branch**, then `main` and `/ (root)`, and save.
+3. After a minute or two the site is at <https://rimon-devop.github.io/VELORA-Health/>.
+
+To publish a change, run `npm run publish:pages`, commit the changed files and push `main`. A GitHub workflow checks that the published files match the source.
+
+What differs from the hosted version:
+
+- Every visitor has a separate database. Data is not shared between browsers or devices.
+- Authorized staff cannot sign in.
+- GitHub Pages does not send the headers in `public/_headers`. The Content Security Policy is still in each page, but `frame-ancestors` and `X-Frame-Options` are missing.
+- `robots.txt` has no effect below a path. The pages carry `noindex` themselves.
+- The first visit to a booking, demo or staff screen downloads about 6 MB.
+
+# Hosted version
+
 **Status: not deployed.** The Worker bundle was built and run locally in the Workers runtime. No Cloudflare or Supabase account was available, so the steps below have not been run against either service.
 
 Both services have free plans. Check their current limits first, in particular CPU time per request on Workers Free.
@@ -75,7 +97,3 @@ Without these settings `/staff/login` refuses every login and the public demo ke
 ## Going back
 
 `npx wrangler rollback` restores the previous Worker version. Migrations only move forward: add a new file, never edit an applied one. The runner refuses an edited migration.
-
-## GitHub Pages
-
-Pages can host only the static part. Booking and the staff workspace need the Worker and the database, so it is not a suitable host for this project.

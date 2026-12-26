@@ -22,6 +22,19 @@ flowchart LR
 
 In development, `scripts/dev-api.mjs` serves the same API code inside Astro's dev server.
 
+## Browser edition
+
+For GitHub Pages the Worker and the database move into the visitor's browser:
+
+```mermaid
+flowchart LR
+  B[Page] -->|message| S[Service worker<br/>src/browser/worker.ts]
+  S --> H[src/server<br/>same API code]
+  H -->|velora_app role| P[(PGlite: PostgreSQL in WebAssembly<br/>stored in IndexedDB)]
+```
+
+`scripts/build-pages.mjs` bundles `src/server` and swaps two modules: the `postgres` driver for `src/browser/postgres.ts`, and the cookies for `src/browser/cookies.ts`. The service worker applies the same migrations and seed, then switches to the restricted role. The five-minute job runs when the demo is used. Changing a migration gives visitors a new database.
+
 ## Workspaces
 
 A workspace is the tenant boundary. A public visitor gets a `demo` workspace with 12 synthetic contacts, a week of history, three weeks of availability and about 30 appointments. It expires after 24 hours. Authorized staff share one `staff` workspace. The browser holds only a random token in an HttpOnly cookie; the database stores its SHA-256 hash.

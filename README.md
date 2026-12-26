@@ -21,6 +21,10 @@ An independent, fictional multi-specialty clinic: a public website with online b
 
 Start with the guided demo at `/demo`.
 
+## Live site
+
+The site is prepared for GitHub Pages at **<https://rimon-devop.github.io/VELORA-Health/>**. The files that Pages serves are in the root folder of this repository. This edition has no server: the same API code and the same PostgreSQL schema run inside the visitor's browser, through [PGlite](https://pglite.dev). Bookings, the staff simulation and the waiting list work, and the data never leaves that browser. Only the sign-in for authorized staff is switched off.
+
 ## Built with
 
 Astro 7 (static pages), React 19, TypeScript, a Cloudflare Worker for the API, and PostgreSQL 16 (Supabase-compatible). See [architecture](docs/ARCHITECTURE.md).
@@ -51,6 +55,15 @@ npm run preview    # http://localhost:4399
 
 Restart the preview after each build.
 
+To build and open the browser edition:
+
+```bash
+npm run build:pages
+npm run preview:pages    # http://localhost:4398/VELORA-Health/
+```
+
+`npm run publish:pages` also copies it to the root folder. Do not edit those files by hand: `.pages-files` lists them.
+
 ## Check it
 
 | Command             | What it checks                                                                  |
@@ -61,11 +74,16 @@ Restart the preview after each build.
 | `npm run test:db`   | API and SQL against a real PostgreSQL, including simultaneous bookings          |
 | `npm run test:e2e`  | Browser journeys, keyboard use, axe rules, links and layout widths. Build first |
 
+`npm run test:pages` runs the browser tests against the browser edition, after `npm run build:pages`.
+
 The browser tests need Chromium: `npx playwright install chromium`. Results of the last full run are in the [test report](docs/TEST_REPORT.md).
 
 ## Deploy
 
-Cloudflare Workers plus a PostgreSQL database. The steps are in [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md). It is **not deployed yet**.
+- **GitHub Pages:** publish from `main`, folder `/ (root)`.
+- **Hosted version:** Cloudflare Workers plus a PostgreSQL database. This one has not been deployed.
+
+The steps for both are in [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
 
 ## Documents
 
@@ -73,4 +91,4 @@ Cloudflare Workers plus a PostgreSQL database. The steps are in [docs/DEPLOYMENT
 
 ## Credits
 
-Concept, design and development by Noor Sikder Rimon, Sikder Creative Agency. Photographs are generated images of fictional people and places, supplied by the owner. The Manrope and Cormorant Garamond fonts are used under the SIL Open Font License; see [licenses](licenses).
+Concept, design and development by Noor Sikder Rimon, Sikder Creative Agency. Photographs are generated images of fictional people and places, supplied by the owner. The Manrope and Cormorant Garamond fonts are used under the SIL Open Font License; see [licenses](licenses). The browser edition includes PGlite (Apache License 2.0) and PostgreSQL (PostgreSQL License).

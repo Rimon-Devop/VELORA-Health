@@ -18,6 +18,10 @@ Scope: the demo as built. It holds no personal data, so the main risks are visit
 | Leaking internals in errors or logs                | Fixed public messages. Logs contain the route and error class, not cookies, bodies or references                                        | DB test for connection failures                 |
 | Being mistaken for a real clinic                   | Notice on every page, no contact form, no real message channel, `noindex` by default                                                    | Browser test                                    |
 
+## Browser edition on GitHub Pages
+
+There is no shared backend to flood or break into, and no other visitor's data to reach. Visitors own the database in their browser and can change it with developer tools; that affects only themselves. The session token lies next to that database instead of in an HttpOnly cookie. GitHub Pages cannot send `X-Frame-Options`, so another site could show the pages in a frame. They contain no real data or account to abuse.
+
 ## Accepted limits
 
 - Someone who obtains the `velora_app` connection string can set the session context themselves and read every workspace. The string must stay a Worker secret. The data is synthetic.
