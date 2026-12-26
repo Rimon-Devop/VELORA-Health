@@ -30,16 +30,14 @@ describe('booking', () => {
     const slot = (await client.slots())[0]!;
     const contacts = await client.contacts();
     const responses = await Promise.all(
-      contacts
-        .slice(0, 10)
-        .map((contact) =>
-          client.raw('POST', '/appointments', {
-            slotId: slot.id,
-            serviceId: 'dental-care',
-            contactId: contact.id,
-            key: key(),
-          }),
-        ),
+      contacts.slice(0, 10).map((contact) =>
+        client.raw('POST', '/appointments', {
+          slotId: slot.id,
+          serviceId: 'dental-care',
+          contactId: contact.id,
+          key: key(),
+        }),
+      ),
     );
     expect(statuses(responses)).toEqual([201, ...Array(9).fill(409)]);
     const [row] =
