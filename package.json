@@ -9,7 +9,6 @@
     "node": ">=22.12"
   },
   "dependencies": {
-    "@astrojs/cloudflare": "14.4.11",
     "@astrojs/react": "7.1.11",
     "@fontsource-variable/manrope": "6.0.0",
     "@fontsource/cormorant-garamond": "6.0.0",
@@ -43,7 +42,7 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "preview": "astro preview",
+    "preview": "wrangler dev --port 4399",
     "check": "astro check",
     "lint": "eslint .",
     "format": "prettier --write .",

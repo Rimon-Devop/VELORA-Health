@@ -1,21 +1,24 @@
 // @ts-check
-import { defineConfig, sessionDrivers } from 'astro/config';
-import cloudflare from '@astrojs/cloudflare';
+import { defineConfig } from 'astro/config';
 import react from '@astrojs/react';
+import { devApi } from './scripts/dev-api.mjs';
 
+/**
+ * Astro builds static pages only. The API in src/worker.ts is bundled by Wrangler
+ * and serves the same origin, so no Astro server adapter is involved.
+ */
 export default defineConfig({
   site: process.env.PUBLIC_SITE_URL || 'http://localhost:4321',
   output: 'static',
   trailingSlash: 'never',
   build: { format: 'file' },
-  adapter: cloudflare({ prerenderEnvironment: 'node', imageService: 'passthrough' }),
-  // Images are pre-optimised by scripts/build-images.mjs, so no runtime image service is needed.
-  // Demo sessions live in PostgreSQL; Astro's own session store is not used.
-  session: { driver: sessionDrivers.lruCache() },
   integrations: [react()],
   devToolbar: { enabled: false },
-  // Inlined data: fonts would violate the font-src policy below.
-  vite: { build: { assetsInlineLimit: 0 } },
+  vite: {
+    plugins: [devApi()],
+    // Inlined data: fonts would violate the font-src policy below.
+    build: { assetsInlineLimit: 0 },
+  },
   security: {
     csp: {
       directives: [
