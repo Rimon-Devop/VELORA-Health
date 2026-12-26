@@ -28,22 +28,23 @@ export function AppointmentDrawer({
 }) {
   const { mode: world } = useSession();
   const can = useCan();
-  const { data, error, reload } = useLoad(id, (signal) =>
+  const { data, error, loading, reload } = useLoad(id, (signal) =>
     api<AppointmentDetail>(`/staff/appointments/${id}`, { signal }),
   );
   const [mode, setMode] = useState<'view' | 'reschedule' | 'cancel'>('view');
   const [slot, setSlot] = useState<Slot | null>(null);
   const [date, setDate] = useState<string | null>(null);
   const [round, setRound] = useState(0);
-  const [busy, setBusy] = useState(false);
+  const [sending, setSending] = useState(false);
   const [problem, setProblem] = useState<string | null>(null);
   const [done, setDone] = useState<string | null>(null);
+  const busy = sending || loading;
   const requestKey = useRequestKey();
   const a = data?.appointment;
 
   async function send(path: string, extra: object, message: string) {
     if (!a) return;
-    setBusy(true);
+    setSending(true);
     setProblem(null);
     setDone(null);
     const body = { ...extra, version: a.version };
@@ -68,7 +69,7 @@ export function AppointmentDrawer({
         setRound((n) => n + 1);
       } else setMode('view');
     } finally {
-      setBusy(false);
+      setSending(false);
       reload();
     }
   }

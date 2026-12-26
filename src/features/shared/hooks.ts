@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from '
 
 interface Loaded<T> {
   key: string | null;
+  round: number;
   data: T | null;
   error: unknown;
   loading: boolean;
@@ -17,7 +18,13 @@ export function useLoad<T>(
   load: (signal: AbortSignal) => Promise<T>,
   { keepPrevious = false } = {},
 ) {
-  const [state, setState] = useState<Loaded<T>>({ key, data: null, error: null, loading: true });
+  const [state, setState] = useState<Loaded<T>>({
+    key,
+    round: 0,
+    data: null,
+    error: null,
+    loading: true,
+  });
   const [round, setRound] = useState(0);
   const latest = useRef(load);
   useEffect(() => {
@@ -30,11 +37,12 @@ export function useLoad<T>(
       setState((s) => ({ ...s, loading: true }));
       try {
         const data = await latest.current(controller.signal);
-        if (!controller.signal.aborted) setState({ key, data, error: null, loading: false });
+        if (!controller.signal.aborted) setState({ key, round, data, error: null, loading: false });
       } catch (error) {
         if (!controller.signal.aborted)
           setState((s) => ({
             key,
+            round,
             data: s.key === key || keepPrevious ? s.data : null,
             error,
             loading: false,
@@ -49,7 +57,8 @@ export function useLoad<T>(
   return {
     data: current || keepPrevious ? state.data : null,
     error: current ? state.error : null,
-    loading: state.loading || !current,
+    // True from the moment reload() is called, so an action cannot use the previous version.
+    loading: state.loading || !current || state.round !== round,
     reload,
   };
 }

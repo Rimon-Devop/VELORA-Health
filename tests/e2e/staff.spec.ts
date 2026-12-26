@@ -82,6 +82,25 @@ test('staff can reschedule and cancel from the queue', async ({ page }) => {
   await expect(page.locator('.records')).toBeVisible();
 });
 
+test('two quick changes in a row both use the current version', async ({ page }) => {
+  const reference = await book(page);
+  await page.goto('/staff/appointments');
+  // Slow reads leave time to press the next button before the new version is known.
+  await page.route('**/api/staff/appointments/*-*', async (route) => {
+    await new Promise((resolve) => setTimeout(resolve, 600));
+    await route.continue();
+  });
+  await page.getByLabel('Reference or contact').fill(reference);
+  await page.getByRole('button', { name: reference }).click();
+  await drawer(page).getByRole('button', { name: 'Reschedule' }).click();
+  await drawer(page).locator('.time').nth(3).click();
+  await drawer(page)
+    .getByRole('button', { name: /^Move to/ })
+    .click();
+  await drawer(page).getByRole('button', { name: 'Check in' }).click();
+  await expect(drawer(page).getByText('Status changed to checked in.')).toBeVisible();
+});
+
 test('blocking a time and withdrawing a shift change what visitors can book', async ({ page }) => {
   await startSimulation(page);
   await page.goto('/staff/availability?practitioner=marcus-reed');

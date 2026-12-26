@@ -82,16 +82,17 @@ function List() {
 }
 
 function Detail({ reference }: { reference: string }) {
-  const { data, error, reload } = useLoad(reference, (signal) =>
+  const { data, error, loading, reload } = useLoad(reference, (signal) =>
     api<AppointmentDetail>(`/appointments/${reference}`, { signal }),
   );
   const [mode, setMode] = useState<'view' | 'reschedule' | 'cancel'>('view');
   const [slot, setSlot] = useState<Slot | null>(null);
   const [date, setDate] = useState<string | null>(null);
-  const [busy, setBusy] = useState(false);
+  const [sending, setSending] = useState(false);
   const [problem, setProblem] = useState<string | null>(null);
   const [done, setDone] = useState<string | null>(null);
   const [pickerRound, setPickerRound] = useState(0);
+  const busy = sending || loading;
   const requestKey = useRequestKey();
   const pickerHeading = useRef<HTMLHeadingElement>(null);
   useEffect(() => {
@@ -119,7 +120,7 @@ function Detail({ reference }: { reference: string }) {
   const changeable = a.status === 'confirmed' && new Date(a.startAt).getTime() > Date.now();
 
   async function submit(action: 'cancel' | 'reschedule', extra: object, success: string) {
-    setBusy(true);
+    setSending(true);
     setProblem(null);
     setDone(null);
     const payload = { action, id: a.id, version: a.version, ...extra };
@@ -144,7 +145,7 @@ function Detail({ reference }: { reference: string }) {
       }
       if (action === 'cancel') setMode('view');
     } finally {
-      setBusy(false);
+      setSending(false);
       reload();
     }
   }
