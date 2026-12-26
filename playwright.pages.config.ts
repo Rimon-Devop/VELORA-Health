@@ -11,6 +11,9 @@ export default defineConfig({
   // These need HTTP requests, cookies, response headers or staff accounts, which this edition lacks.
   grepInvert: /@hosted/,
   use: { ...base.use, baseURL: site },
+  // Safari's engine stops the service worker between pages, so the database often has to start first.
+  timeout: 60_000,
+  expect: { timeout: 15_000 },
   webServer: {
     command: 'node scripts/serve-pages.mjs',
     url: `${site}/VELORA-Health/`,

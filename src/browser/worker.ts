@@ -27,11 +27,38 @@ async function unpack(name: string, type: string) {
 }
 const program = async (name: string) => WebAssembly.compileStreaming(await unpack(name, 'application/wasm'));
 
+/** Empties the stored files. A failed start keeps the database open, so it cannot be deleted. */
+const clearDatabase = (name: string) =>
+  new Promise<void>((resolve, reject) => {
+    const opening = indexedDB.open(name);
+    opening.onerror = () => reject(opening.error ?? new Error('Could not open the storage'));
+    opening.onsuccess = () => {
+      const database = opening.result;
+      const change = database.transaction('FILE_DATA', 'readwrite');
+      change.objectStore('FILE_DATA').clear();
+      change.oncomplete = () => {
+        database.close();
+        resolve();
+      };
+      change.onabort = () => reject(change.error ?? new Error('Could not empty the storage'));
+    };
+  });
+
 /** A changed schema gets a new database. Earlier ones hold only expired demo data. */
 async function removeOldDatabases() {
   for (const { name } of (await indexedDB.databases?.()) ?? []) {
     if (name?.includes('velora-') && !name.endsWith(SCHEMA_ID)) indexedDB.deleteDatabase(name);
   }
+}
+
+/**
+ * PGlite copies its files to browser storage after every statement, also after one
+ * that only counts requests. Here that happens once per change, before the answer.
+ */
+function saveOnRequest(db: PGlite) {
+  const save = db.syncToFs.bind(db);
+  db.syncToFs = async () => {};
+  return () => db.runExclusive(save);
 }
 
 async function open() {
@@ -44,12 +71,19 @@ async function open() {
     name: 'btree_gist',
     setup: async () => ({ bundlePath: file('btree_gist.tar.gz') }),
   };
-  const db = await PGlite.create({
+  const options = {
     dataDir: `idb://velora-${SCHEMA_ID}`,
     pgliteWasmModule: main,
     initdbWasmModule: setup,
     fsBundle: files,
     extensions: { btree_gist: gist },
+  };
+  // Stored files that PostgreSQL cannot open would block the demo for good. They hold only
+  // demo data, so a new database takes their place.
+  const db = await PGlite.create(options).catch(async (error: unknown) => {
+    console.warn('The stored demo database was replaced', error);
+    await clearDatabase(`/pglite/velora-${SCHEMA_ID}`);
+    return PGlite.create(options);
   });
   const existing = await db.query<{ found: boolean }>(
     `select to_regclass('public.browser_state') is not null as found`,
@@ -69,9 +103,10 @@ async function open() {
     'select cookies from public.browser_state',
   );
   loadCookies(state.rows[0]?.cookies ?? {});
+  const save = saveOnRequest(db);
   setDatabase(db);
-  void removeOldDatabases();
-  return db;
+  void removeOldDatabases().catch(() => {}); // Tried again on the next start.
+  return { db, save };
 }
 
 let opening: ReturnType<typeof open> | null = null;
@@ -83,11 +118,7 @@ async function answer(call: ApiCall): Promise<ApiReply> {
     opening = null;
     throw error;
   });
-  const db = await opening;
-  if (Date.now() - lastJob > JOB_INTERVAL) {
-    lastJob = Date.now();
-    await runScheduled(connect(env.DATABASE_URL));
-  }
+  const { db, save } = await opening;
   const before = JSON.stringify(savedCookies());
   const url = new URL(`/api${call.path}`, worker.location.origin);
   const headers = new Headers({ 'x-velora-mode': call.mode, 'content-type': 'application/json' });
@@ -102,7 +133,17 @@ async function answer(call: ApiCall): Promise<ApiReply> {
   if (JSON.stringify(savedCookies()) !== before) {
     await db.query('update public.browser_state set cookies = $1', [savedCookies()]);
   }
+  if (call.method !== 'GET') await save();
   return { status: response.status, data: await response.json() };
+}
+
+/** Does what the scheduled job of the hosted version does. */
+async function runJob() {
+  if (!opening || Date.now() - lastJob < JOB_INTERVAL) return;
+  const { save } = await opening;
+  lastJob = Date.now();
+  await runScheduled(connect(env.DATABASE_URL));
+  await save();
 }
 
 const failed = (error: unknown): ApiReply => {
@@ -119,6 +160,8 @@ worker.addEventListener('message', (event) => {
   event.waitUntil(
     answer(event.data as ApiCall)
       .catch(failed)
-      .then((reply) => port.postMessage(reply)),
+      .then((reply) => port.postMessage(reply))
+      .then(runJob)
+      .catch((error: unknown) => console.warn('The scheduled job failed', error)),
   );
 });

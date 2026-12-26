@@ -10,6 +10,36 @@ test('bookings are still there after the database restarts', async ({ page, cont
   await expect(page.locator('.manage-title .status')).toHaveText('Confirmed');
 });
 
+test('a damaged database is replaced by a new one', async ({ page, context, browserName }) => {
+  test.skip(browserName !== 'chromium', 'Stopping a service worker needs the Chromium debugger');
+  await book(page);
+  const debug = await context.newCDPSession(page);
+  await debug.send('ServiceWorker.enable');
+  await debug.send('ServiceWorker.stopAllWorkers');
+  const damaged = await page.evaluate(async () => {
+    const wait = <T>(request: IDBRequest<T>) =>
+      new Promise<T>((resolve, reject) => {
+        request.onsuccess = () => resolve(request.result);
+        request.onerror = () => reject(request.error);
+      });
+    const stored = (await indexedDB.databases()).find(({ name }) => name?.includes('velora-'))!;
+    const database = await wait(indexedDB.open(stored.name!));
+    const store = database.transaction('FILE_DATA', 'readwrite').objectStore('FILE_DATA');
+    const keys = (await wait(store.getAllKeys())).filter((key) => String(key).endsWith('pg_control'));
+    for (const key of keys) {
+      const file = await wait(store.get(key));
+      await wait(store.put({ ...file, contents: new Uint8Array(file.contents.length) }, key));
+    }
+    database.close();
+    return keys.length;
+  });
+  expect(damaged).toBe(1);
+  await page.goto('/book?service=dental-care&step=3');
+  await expect(page.locator('.time').first()).toBeVisible();
+  await page.goto('/appointment/manage');
+  await expect(page.locator('.appointment-list li')).toHaveCount(0);
+});
+
 test.describe('without the database files', () => {
   test.use({ allowConsole: /ERR_FAILED|status of 503|could not answer/ });
   test('no times are invented, and trying again works', async ({ page, context, browserName }) => {
