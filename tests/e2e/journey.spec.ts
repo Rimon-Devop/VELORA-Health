@@ -204,3 +204,18 @@ test('a time picked on a profile page goes straight to review', async ({ page })
   await expect(page.getByRole('heading', { name: 'Review your demo booking.' })).toBeVisible();
   await expect(page.locator('.booking-summary')).toContainText('Dr. Marcus Reed');
 });
+
+test('the waiting list appears only after the times', { tag: '@hosted' }, async ({ page }) => {
+  let answer = () => {};
+  const held = new Promise<void>((resolve) => (answer = resolve));
+  await page.route('**/api/availability?*', async (route) => {
+    await held;
+    await route.continue();
+  });
+  await page.goto('/book?service=dental-care&step=3');
+  await expect(page.getByText('Loading available times…')).toBeVisible();
+  await expect(page.getByText('No time that suits you?')).toHaveCount(0);
+  answer();
+  await expect(page.locator('.time').first()).toBeVisible();
+  await expect(page.getByText('No time that suits you?')).toBeVisible();
+});

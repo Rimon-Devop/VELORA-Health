@@ -32,10 +32,22 @@ interface Props {
   prepare?: () => Promise<unknown>;
   /** Shown when there is nothing to pick at all. */
   empty?: React.ReactNode;
+  /** Shown below the times once they are known, so that their arrival cannot move it under a finger. */
+  children?: React.ReactNode;
 }
 
 /** Real free times: a week of days with counts, then the times of the chosen day. */
-export function SlotPicker({ source, filter, date, onDate, selected, onSelect, prepare, empty }: Props) {
+export function SlotPicker({
+  source,
+  filter,
+  date,
+  onDate,
+  selected,
+  onSelect,
+  prepare,
+  empty,
+  children,
+}: Props) {
   const name = useId();
   const query = withQuery(source, { ...filter, date });
   const { data, error, loading, reload } = useLoad(
@@ -59,10 +71,15 @@ export function SlotPicker({ source, filter, date, onDate, selected, onSelect, p
   if (!data) return <FirstLoad>Loading available times…</FirstLoad>;
   if (data.days.length === 0) {
     return (
-      <div className="notice" role="status">
-        <p>No example times are available for this selection. Try another date, practitioner or location.</p>
-        {empty}
-      </div>
+      <>
+        <div className="notice" role="status">
+          <p>
+            No example times are available for this selection. Try another date, practitioner or location.
+          </p>
+          {empty}
+        </div>
+        {children}
+      </>
     );
   }
 
@@ -84,83 +101,86 @@ export function SlotPicker({ source, filter, date, onDate, selected, onSelect, p
   ].filter((group) => group.slots.length > 0);
 
   return (
-    <div className="slot-picker" aria-busy={loading}>
-      <div className="week-nav">
-        <button
-          className="icon-btn"
-          type="button"
-          aria-label="Previous week"
-          disabled={shown <= firstWeek}
-          onClick={() => setWeek(addDays(shown, -7))}
-        >
-          <Icon name="arrow-left" />
-        </button>
-        <p aria-live="polite">
-          {formatShortDay(dayInstant(shown))} to {formatShortDay(dayInstant(addDays(shown, 6)))}
-        </p>
-        <button
-          className="icon-btn"
-          type="button"
-          aria-label="Next week"
-          disabled={shown >= lastWeek}
-          onClick={() => setWeek(addDays(shown, 7))}
-        >
-          <Icon name="arrow-right" />
-        </button>
-      </div>
-      <div className="days" role="group" aria-label="Date">
-        {days.map((day) => {
-          const count = counts.get(day) ?? 0;
-          const [weekdayName = '', ...rest] = formatShortDay(dayInstant(day)).replace(',', '').split(' ');
-          return (
-            <button
-              key={day}
-              type="button"
-              className="day"
-              aria-pressed={day === activeDate}
-              disabled={count === 0}
-              onClick={() => onDate(day)}
-            >
-              <span>{weekdayName}</span>
-              <strong>{rest.join(' ')}</strong>
-              <small>{count === 0 ? 'No times' : count === 1 ? '1 time' : `${count} times`}</small>
-            </button>
-          );
-        })}
-      </div>
+    <>
+      <div className="slot-picker" aria-busy={loading}>
+        <div className="week-nav">
+          <button
+            className="icon-btn"
+            type="button"
+            aria-label="Previous week"
+            disabled={shown <= firstWeek}
+            onClick={() => setWeek(addDays(shown, -7))}
+          >
+            <Icon name="arrow-left" />
+          </button>
+          <p aria-live="polite">
+            {formatShortDay(dayInstant(shown))} to {formatShortDay(dayInstant(addDays(shown, 6)))}
+          </p>
+          <button
+            className="icon-btn"
+            type="button"
+            aria-label="Next week"
+            disabled={shown >= lastWeek}
+            onClick={() => setWeek(addDays(shown, 7))}
+          >
+            <Icon name="arrow-right" />
+          </button>
+        </div>
+        <div className="days" role="group" aria-label="Date">
+          {days.map((day) => {
+            const count = counts.get(day) ?? 0;
+            const [weekdayName = '', ...rest] = formatShortDay(dayInstant(day)).replace(',', '').split(' ');
+            return (
+              <button
+                key={day}
+                type="button"
+                className="day"
+                aria-pressed={day === activeDate}
+                disabled={count === 0}
+                onClick={() => onDate(day)}
+              >
+                <span>{weekdayName}</span>
+                <strong>{rest.join(' ')}</strong>
+                <small>{count === 0 ? 'No times' : count === 1 ? '1 time' : `${count} times`}</small>
+              </button>
+            );
+          })}
+        </div>
 
-      {activeDate && (
-        <fieldset className="times">
-          <legend>{formatDay(dayInstant(activeDate))}, clinic local time (Europe/Amsterdam)</legend>
-          {stale && <p role="status">Loading times…</p>}
-          {groups.length === 0 && !stale && !loading && (
-            <p role="status">No free times are left on this day. Choose another date.</p>
-          )}
-          {groups.map((group) => (
-            <div key={group.label}>
-              <h3>{group.label}</h3>
-              <div className="time-grid">
-                {group.slots.map((slot) => (
-                  <label key={slot.id} className="time">
-                    <input
-                      type="radio"
-                      name={name}
-                      value={slot.id}
-                      checked={slot.id === selected}
-                      onChange={() => onSelect(slot)}
-                    />
-                    <strong>{formatTime(slot.startAt)}</strong>
-                    {!filter.practitioner && <small>{practitionerById(slot.practitionerId).name}</small>}
-                    {!oneClinic && !filter.practitioner && (
-                      <small>{locationById(slot.locationId).name}</small>
-                    )}
-                  </label>
-                ))}
+        {activeDate && (
+          <fieldset className="times">
+            <legend>{formatDay(dayInstant(activeDate))}, clinic local time (Europe/Amsterdam)</legend>
+            {stale && <p role="status">Loading times…</p>}
+            {groups.length === 0 && !stale && !loading && (
+              <p role="status">No free times are left on this day. Choose another date.</p>
+            )}
+            {groups.map((group) => (
+              <div key={group.label}>
+                <h3>{group.label}</h3>
+                <div className="time-grid">
+                  {group.slots.map((slot) => (
+                    <label key={slot.id} className="time">
+                      <input
+                        type="radio"
+                        name={name}
+                        value={slot.id}
+                        checked={slot.id === selected}
+                        onChange={() => onSelect(slot)}
+                      />
+                      <strong>{formatTime(slot.startAt)}</strong>
+                      {!filter.practitioner && <small>{practitionerById(slot.practitionerId).name}</small>}
+                      {!oneClinic && !filter.practitioner && (
+                        <small>{locationById(slot.locationId).name}</small>
+                      )}
+                    </label>
+                  ))}
+                </div>
               </div>
-            </div>
-          ))}
-        </fieldset>
-      )}
-    </div>
+            ))}
+          </fieldset>
+        )}
+      </div>
+      {children}
+    </>
   );
 }

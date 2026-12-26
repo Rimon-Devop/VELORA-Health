@@ -315,12 +315,13 @@ function BookingForm({ params }: { params: URLSearchParams }) {
                     choose({ slot: value.id, date: date ?? clinicDate(value.startAt) });
                   }}
                   prepare={ensureDemo}
-                />
-                <JoinWaitlist
-                  service={service.id}
-                  location={location?.id ?? null}
-                  practitioner={practitioner?.id ?? null}
-                />
+                >
+                  <JoinWaitlist
+                    service={service.id}
+                    location={location?.id ?? null}
+                    practitioner={practitioner?.id ?? null}
+                  />
+                </SlotPicker>
               </div>
             )}
 
