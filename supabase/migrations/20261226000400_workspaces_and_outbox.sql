@@ -42,7 +42,8 @@ begin
       join lateral (select service_id from velora.assignments x
                      where x.practitioner_id = p.practitioner_id and x.location_id = p.location_id
                      order by md5(p.id::text || service_id) limit 1) a on true
-      join (select id, row_number() over (order by profile_id) - 1 as i from velora.demo_contacts where workspace_id = p_ws) c on c.i = p.n % 12
+      -- The first profile is the default choice when booking, so its diary stays free.
+      join (select id, row_number() over (order by profile_id) - 2 as i from velora.demo_contacts where workspace_id = p_ws) c on c.i = p.n % 11
      where p.n <= case when past then 12 else 18 end
   )
   insert into velora.appointments (workspace_id, reference, slot_id, contact_id, service_id, practitioner_id, location_id,
