@@ -120,7 +120,7 @@ function Content() {
         </div>
       </div>
 
-      {error && !data ? (
+      {error ? (
         <Problem onRetry={reload}>{messageOf(error)}</Problem>
       ) : !data ? (
         <p className="loading">Loading the calendar…</p>

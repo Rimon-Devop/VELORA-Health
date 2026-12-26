@@ -104,7 +104,7 @@ function Content() {
         </div>
         <div aria-live="polite">{result && <p className="notice">{result}</p>}</div>
         {problem && <Problem>{problem}</Problem>}
-        {previews.error && !previews.data ? (
+        {previews.error ? (
           <Problem onRetry={previews.reload}>{messageOf(previews.error)}</Problem>
         ) : !previews.data ? (
           <p className="loading">Loading previews…</p>
@@ -139,7 +139,7 @@ function Content() {
         )}
       </Panel>
       <Panel title="Activity" note="Newest first. Entries cannot be edited.">
-        {events.error && !events.data ? (
+        {events.error ? (
           <Problem onRetry={events.reload}>{messageOf(events.error)}</Problem>
         ) : !events.data ? (
           <p className="loading">Loading activity…</p>

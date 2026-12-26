@@ -86,7 +86,7 @@ export function AppointmentDrawer({
 
   return (
     <Dialog title={a ? `Appointment ${a.reference}` : 'Appointment'} onClose={onClose} drawer>
-      {error && !data ? (
+      {error ? (
         <Problem onRetry={reload}>{messageOf(error)}</Problem>
       ) : !a || !data ? (
         <p className="loading">Loading the appointment…</p>

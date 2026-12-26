@@ -22,6 +22,7 @@ async function startSimulation(page: Page) {
 }
 
 test('every staff screen is accessible and fits its width', async ({ page }) => {
+  test.setTimeout(120_000); // Nine complete axe scans, slow in Firefox on shared runners.
   await startSimulation(page);
   const screens = {
     '/staff': '.report',
@@ -146,6 +147,22 @@ test('reset replaces the workspace after confirmation', async ({ page }) => {
   await expect(page).toHaveURL(/\/staff$/);
   await expect(page.getByText('Next in the queue')).toBeVisible();
   await expect(page.getByText(reference)).toHaveCount(0);
+});
+
+test.describe('offline', () => {
+  test.use({ allowConsole: /ERR_INTERNET|Failed to load|NetworkError|offline|access control/i });
+  test('a week that cannot be loaded is not shown as empty', async ({ page, context }) => {
+    await startSimulation(page);
+    await page.goto('/staff/calendar');
+    await expect(page.locator('.cal-grid, .agenda').first()).toBeVisible();
+    await context.setOffline(true);
+    await page.getByRole('button', { name: 'Next week' }).click();
+    await expect(page.getByRole('alert')).toBeVisible();
+    await expect(page.locator('.cal-grid, .agenda')).toHaveCount(0);
+    await context.setOffline(false);
+    await page.getByRole('alert').getByRole('button').click();
+    await expect(page.locator('.cal-grid, .agenda').first()).toBeVisible();
+  });
 });
 
 test.describe('without JavaScript', () => {

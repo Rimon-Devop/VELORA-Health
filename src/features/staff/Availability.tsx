@@ -119,7 +119,7 @@ function Content() {
         <div aria-live="polite">{done && <p className="notice">{done}</p>}</div>
         {problem && <Problem>{problem}</Problem>}
         {!can.schedule && <p className="hint">Only an administrator can change the schedule.</p>}
-        {error && !data ? (
+        {error ? (
           <Problem onRetry={reload}>{messageOf(error)}</Problem>
         ) : !data ? (
           <p className="loading">Loading the schedule…</p>

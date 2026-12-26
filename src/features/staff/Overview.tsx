@@ -23,7 +23,7 @@ function Content() {
     api<OverviewData>('/staff/overview', { signal }),
   );
   const [open, setOpen] = useState<string | null>(null);
-  if (error && !data) return <Problem onRetry={reload}>{messageOf(error)}</Problem>;
+  if (error) return <Problem onRetry={reload}>{messageOf(error)}</Problem>;
   if (!data) return <p className="loading">Loading…</p>;
   const date = today();
   return (
@@ -119,7 +119,7 @@ function ReportPanel() {
         </div>
       }
     >
-      {error && !data ? (
+      {error ? (
         <Problem onRetry={reload}>{messageOf(error)}</Problem>
       ) : !data ? (
         <p className="loading">Counting…</p>

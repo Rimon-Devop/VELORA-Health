@@ -17,7 +17,7 @@ function Content() {
   const { data, error, reload } = useLoad('contacts', async (signal) => {
     return (await api<{ contacts: ContactSummary[] }>('/staff/contacts', { signal })).contacts;
   });
-  if (error && !data) return <Problem onRetry={reload}>{messageOf(error)}</Problem>;
+  if (error) return <Problem onRetry={reload}>{messageOf(error)}</Problem>;
   if (!data) return <p className="loading">Loading contacts…</p>;
   return (
     <Panel
