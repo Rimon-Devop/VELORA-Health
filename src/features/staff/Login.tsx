@@ -1,3 +1,4 @@
+import { link } from '@/lib/url';
 import { useState } from 'react';
 import { useHydrated } from '@/features/shared/hooks';
 import { Problem } from '@/features/shared/ui';
@@ -18,7 +19,7 @@ export default function Login() {
     try {
       await api('/staff/login', { method: 'POST', body: { email, password } });
       setStaffMode('authorized');
-      window.location.assign('/staff');
+      window.location.assign(link('/staff'));
     } catch (failure) {
       setProblem(messageOf(failure));
       setBusy(false);

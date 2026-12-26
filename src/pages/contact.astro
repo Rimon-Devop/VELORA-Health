@@ -1,4 +1,5 @@
 ---
+import { link } from '@/lib/url';
 import Icon from '@/components/Icon.astro';
 import Site from '@/layouts/Site.astro';
 
@@ -57,12 +58,12 @@ const topics = [
         <details name="topic">
           <summary>{topic.label}</summary>
           <p>{topic.text}</p>
-          <a class="btn btn--outline btn--small" href={topic.href}>
+          <a class="btn btn--outline btn--small" href={link(topic.href)}>
             {topic.action} <Icon name="arrow-right" />
           </a>
         </details>
       ))}
-      <a class="text-link more" href="/faq">
+      <a class="text-link more" href={link('/faq')}>
         Read all questions and answers <Icon name="arrow-right" />
       </a>
     </div>

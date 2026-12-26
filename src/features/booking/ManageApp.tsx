@@ -1,3 +1,4 @@
+import { link } from '@/lib/url';
 import { useEffect, useRef, useState } from 'react';
 import { Icon } from '@/components/Icon';
 import { locationById, practitionerById, serviceById } from '@/data/catalog';
@@ -24,7 +25,7 @@ function NoWorkspace({ expired }: { expired: boolean }) {
           ? 'Demo workspaces are removed after 24 hours, or when you reset them. Start a new booking to continue.'
           : 'Bookings you make appear here for 24 hours, in this browser only.'}
       </p>
-      <a className="btn" href="/book">
+      <a className="btn" href={link('/book')}>
         Book a demo appointment <Icon name="arrow-out" />
       </a>
     </div>
@@ -100,7 +101,7 @@ function Detail({ reference }: { reference: string }) {
   }, [mode]);
 
   const back = (
-    <a className="text-link" href="/appointment/manage">
+    <a className="text-link" href={link('/appointment/manage')}>
       <Icon name="arrow-left" /> All demo appointments
     </a>
   );

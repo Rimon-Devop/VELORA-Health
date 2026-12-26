@@ -1,3 +1,4 @@
+import { link } from '@/lib/url';
 import { useState } from 'react';
 import { practitionerById } from '@/data/catalog';
 import { useLoad } from '@/features/shared/hooks';
@@ -46,7 +47,7 @@ function Content() {
       )}
       <ul className="metrics">
         <li>
-          <a href={withQuery('/staff/appointments', { from: date, to: date })}>
+          <a href={link('/staff/appointments', { from: date, to: date })}>
             <span>Today</span>
             <strong>{data.today}</strong>
             <small>
@@ -55,14 +56,14 @@ function Content() {
           </a>
         </li>
         <li>
-          <a href={withQuery('/staff/appointments', { status: 'confirmed', from: date })}>
+          <a href={link('/staff/appointments', { status: 'confirmed', from: date })}>
             <span>Upcoming</span>
             <strong>{data.upcoming}</strong>
             <small>Confirmed, not yet started</small>
           </a>
         </li>
         <li>
-          <a href="/staff/activity">
+          <a href={link('/staff/activity')}>
             <span>Previews waiting</span>
             <strong>{data.previewsPending}</strong>
             <small>
@@ -77,7 +78,7 @@ function Content() {
         title="Next in the queue"
         note="Checked-in and confirmed appointments, earliest first."
         actions={
-          <a className="text-link" href="/staff/appointments">
+          <a className="text-link" href={link('/staff/appointments')}>
             All appointments
           </a>
         }

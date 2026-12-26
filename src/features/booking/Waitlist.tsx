@@ -1,8 +1,9 @@
+import { link } from '@/lib/url';
 import { useState } from 'react';
 import { practitionerById, serviceById } from '@/data/catalog';
 import { useLoad } from '@/features/shared/hooks';
 import { Problem } from '@/features/shared/ui';
-import { api, ensureDemo, messageOf, withQuery } from '@/lib/api';
+import { api, ensureDemo, messageOf } from '@/lib/api';
 import type { Contact, WaitlistEntry } from '@/lib/api-types';
 import { clinicDate, formatShortDay, formatTime } from '@/lib/time';
 
@@ -57,7 +58,7 @@ function JoinForm({
     return (
       <p role="status">
         Added to the demo waiting list. When a matching time is cancelled in this workspace, it appears under{' '}
-        <a href="/appointment/manage">your demo appointments</a>.
+        <a href={link('/appointment/manage')}>your demo appointments</a>.
       </p>
     );
   }
@@ -127,7 +128,7 @@ export function WaitlistEntries({ entries, onChanged }: { entries: WaitlistEntry
             {entry.offeredSlot && (
               <a
                 className="btn btn--small"
-                href={withQuery('/book', {
+                href={link('/book', {
                   service: entry.serviceId,
                   practitioner: entry.offeredSlot.practitionerId,
                   date: clinicDate(entry.offeredSlot.startAt),

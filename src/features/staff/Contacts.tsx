@@ -1,6 +1,7 @@
+import { link } from '@/lib/url';
 import { useLoad } from '@/features/shared/hooks';
 import { Problem } from '@/features/shared/ui';
-import { api, messageOf, withQuery } from '@/lib/api';
+import { api, messageOf } from '@/lib/api';
 import type { ContactSummary } from '@/lib/api-types';
 import { Frame } from './Frame';
 import { Panel } from './parts';
@@ -47,7 +48,7 @@ function Content() {
               <td className="num">{c.upcoming}</td>
               <td className="num">{c.total}</td>
               <td>
-                <a className="row-link" href={withQuery('/staff/appointments', { contact: c.id })}>
+                <a className="row-link" href={link('/staff/appointments', { contact: c.id })}>
                   View<span className="sr-only"> appointments for {c.alias}</span>
                 </a>
               </td>

@@ -1,4 +1,5 @@
 ---
+import { link } from '@/lib/url';
 import BookingBand from '@/components/BookingBand.astro';
 import Icon from '@/components/Icon.astro';
 import PersonCard from '@/components/PersonCard.astro';
@@ -33,14 +34,14 @@ const interiors =
   <div class="wrap">
     <header class="head">
       <div>
-        <a class="text-link" href="/locations">
+        <a class="text-link" href={link('/locations')}>
           <Icon name="arrow-left" /> All locations
         </a>
         <h1 class="display-1">{location.name}</h1>
       </div>
       <div>
         <p class="lede">{location.intro}</p>
-        <a class="btn" href={`/book?location=${location.id}`}>
+        <a class="btn" href={link(`/book?location=${location.id}`)}>
           View {location.name} appointments <Icon name="arrow-out" />
         </a>
       </div>
@@ -59,7 +60,7 @@ const interiors =
         <ul class="departments">
           {servicesAtLocation(location.id).map((service) => (
             <li>
-              <a href={`/services/${service.id}`}>
+              <a href={link(`/services/${service.id}`)}>
                 {service.title} <Icon name="arrow-right" />
               </a>
             </li>
@@ -109,7 +110,7 @@ const interiors =
   <BookingBand
     title="Planning a first visit?"
     text="See how arrival works in the demo and what your booking reference is for."
-    href="/your-visit"
+    href={link('/your-visit')}
     action="Prepare for your visit"
   />
 </Site>

@@ -1,4 +1,5 @@
 ---
+import { link } from '@/lib/url';
 import FaqList from '@/components/FaqList.astro';
 import Icon from '@/components/Icon.astro';
 import LocationCard from '@/components/LocationCard.astro';
@@ -25,7 +26,7 @@ import Site from '@/layouts/Site.astro';
           designed clinic experience, from first visit to follow-up.
         </p>
         <div class="hero-actions">
-          <a class="btn btn--large" href="/book">
+          <a class="btn btn--large" href={link('/book')}>
             Book a demo appointment <Icon name="arrow-out" />
           </a>
           <a class="text-link" href="#services">
@@ -45,7 +46,7 @@ import Site from '@/layouts/Site.astro';
       </div>
     </section>
 
-    <form class="finder" action="/book" method="get">
+    <form class="finder" action={link('/book')} method="get">
       <div>
         <h2>Find an appointment</h2>
         <p>Start with the service you need.</p>
@@ -109,10 +110,10 @@ import Site from '@/layouts/Site.astro';
               <h3 class="display-3">{service.title}</h3>
               <p>{service.summary}</p>
               <div class="feature-links">
-                <a class="text-link" href={`/book?service=${service.id}`}>
+                <a class="text-link" href={link(`/book?service=${service.id}`)}>
                   View appointments <Icon name="arrow-out" />
                 </a>
-                <a class="text-link" href={`/services/${service.id}`}>
+                <a class="text-link" href={link(`/services/${service.id}`)}>
                   About this department
                 </a>
               </div>
@@ -125,7 +126,7 @@ import Site from '@/layouts/Site.astro';
           Department pages:{' '}
           {services.map((service) => (
             <>
-              <a href={`/services/${service.id}`}>{service.title}</a>{' '}
+              <a href={link(`/services/${service.id}`)}>{service.title}</a>{' '}
             </>
           ))}
         </p>
@@ -151,7 +152,7 @@ import Site from '@/layouts/Site.astro';
         A clear appointment process, helpful arrival information and a welcoming environment. Plan your
         fictional visit with confidence.
       </p>
-      <a class="btn btn--outline" href="/your-visit">
+      <a class="btn btn--outline" href={link('/your-visit')}>
         Prepare for your visit <Icon name="arrow-out" />
       </a>
     </div>
@@ -177,7 +178,7 @@ import Site from '@/layouts/Site.astro';
           <PersonCard person={person} />
         ))}
       </div>
-      <a class="btn btn--outline all" href="/practitioners">
+      <a class="btn btn--outline all" href={link('/practitioners')}>
         View all eight practitioners <Icon name="arrow-right" />
       </a>
     </section>
@@ -208,7 +209,7 @@ import Site from '@/layouts/Site.astro';
           Here to help.
         </h2>
         <p class="faq-intro">Answers about the demo's appointment experience.</p>
-        <a class="text-link" href="/faq">
+        <a class="text-link" href={link('/faq')}>
           See every answer <Icon name="arrow-right" />
         </a>
       </div>

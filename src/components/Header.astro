@@ -1,4 +1,5 @@
 ---
+import { link, pagePath } from '@/lib/url';
 import Icon from './Icon.astro';
 import Wordmark from './Wordmark.astro';
 
@@ -9,40 +10,40 @@ const links = [
   ['/your-visit', 'Your visit'],
   ['/faq', 'FAQ'],
 ] as const;
-const path = Astro.url.pathname.replace(/\.html$/, '');
+const path = pagePath(Astro.url.pathname);
 const current = (href: string) => (path === href ? 'page' : path.startsWith(`${href}/`) ? 'true' : undefined);
 ---
 
 <aside class="demo-bar on-dark" aria-label="Demo notice">
   <p class="wrap">
-    Portfolio demo. No real medical services. <a href="/about-demo">About this demo</a>
+    Portfolio demo. No real medical services. <a href={link('/about-demo')}>About this demo</a>
   </p>
 </aside>
 <header class="site-header">
   <div class="wrap inner">
-    <a class="brand" href="/">
+    <a class="brand" href={link('/')}>
       <Wordmark />
       <span class="sr-only">home</span>
     </a>
     <nav class="desktop" aria-label="Main">
       {links.map(([href, label]) => (
-        <a href={href} aria-current={current(href)}>
+        <a href={link(href)} aria-current={current(href)}>
           {label}
         </a>
       ))}
     </nav>
-    <a class="btn cta" href="/book">
+    <a class="btn cta" href={link('/book')}>
       Book a demo appointment <Icon name="arrow-out" />
     </a>
     <details class="mobile" data-menu>
       <summary>Menu</summary>
       <nav aria-label="Main">
         {links.map(([href, label]) => (
-          <a href={href} aria-current={current(href)}>
+          <a href={link(href)} aria-current={current(href)}>
             {label}
           </a>
         ))}
-        <a class="btn" href="/book">
+        <a class="btn" href={link('/book')}>
           Book a demo appointment <Icon name="arrow-out" />
         </a>
       </nav>

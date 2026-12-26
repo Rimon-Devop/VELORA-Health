@@ -1,4 +1,5 @@
 ---
+import { link } from '@/lib/url';
 import BookingApp from '@/features/booking/BookingApp';
 import Site from '@/layouts/Site.astro';
 import '@/styles/app.css';
@@ -25,7 +26,7 @@ import '@/styles/booking.css';
     <noscript>
       <p class="notice">
         Booking needs JavaScript, because times are checked live. You can still read about our
-        <a href="/services">services</a> and <a href="/practitioners">practitioners</a>.
+        <a href={link('/services')}>services</a> and <a href={link('/practitioners')}>practitioners</a>.
       </p>
     </noscript>
     <BookingApp client:load />

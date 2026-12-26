@@ -1,4 +1,5 @@
 ---
+import { link } from '@/lib/url';
 import DemoGuide from '@/features/DemoGuide';
 import Site from '@/layouts/Site.astro';
 import '@/styles/app.css';
@@ -56,7 +57,7 @@ const steps = [
           <li>
             <h2 class="display-3">{step.title}</h2>
             <p>{step.text}</p>
-            <a class="text-link" href={step.href}>
+            <a class="text-link" href={link(step.href)}>
               {step.link}
             </a>
           </li>

@@ -9,6 +9,8 @@ import { devApi } from './scripts/dev-api.mjs';
  */
 export default defineConfig({
   site: process.env.PUBLIC_SITE_URL || 'http://localhost:4321',
+  // Set for hosts that serve the site below a path, such as GitHub project pages.
+  base: process.env.BASE_PATH || '/',
   output: 'static',
   trailingSlash: 'never',
   build: { format: 'file' },

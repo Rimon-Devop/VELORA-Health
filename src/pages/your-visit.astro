@@ -1,4 +1,5 @@
 ---
+import { link } from '@/lib/url';
 import BookingBand from '@/components/BookingBand.astro';
 import Photo from '@/components/Photo.astro';
 import Site from '@/layouts/Site.astro';
@@ -78,7 +79,8 @@ const steps = [
         <h2>Accessibility</h2>
         <p>
           The demonstration is designed for readable text, keyboard navigation and responsive booking. What
-          was checked, and what was not, is listed on the <a href="/accessibility">accessibility page</a>.
+          was checked, and what was not, is listed on the{' '}
+          <a href={link('/accessibility')}>accessibility page</a>.
         </p>
       </div>
     </section>
@@ -86,7 +88,7 @@ const steps = [
   <BookingBand
     title="Ready to try it?"
     text="A complete demo booking takes four short steps and no personal details."
-    href="/book"
+    href={link('/book')}
     action="Book a demo appointment"
   />
 </Site>

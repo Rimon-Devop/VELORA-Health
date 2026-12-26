@@ -1,4 +1,5 @@
 ---
+import { link } from '@/lib/url';
 import Icon from '@/components/Icon.astro';
 import Site from '@/layouts/Site.astro';
 ---
@@ -8,13 +9,13 @@ import Site from '@/layouts/Site.astro';
     <h1 class="display-1">This page isn't here.</h1>
     <p class="lede">The address may be mistyped, or the page may have moved.</p>
     <p class="links">
-      <a class="btn" href="/">
+      <a class="btn" href={link('/')}>
         Go to the home page <Icon name="arrow-right" />
       </a>
-      <a class="text-link" href="/services">
+      <a class="text-link" href={link('/services')}>
         Browse services
       </a>
-      <a class="text-link" href="/practitioners">
+      <a class="text-link" href={link('/practitioners')}>
         Find a practitioner
       </a>
     </p>

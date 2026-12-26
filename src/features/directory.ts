@@ -1,3 +1,4 @@
+import { link as pageLink } from '@/lib/url';
 import { practitioners } from '@/data/catalog';
 import { api, ensureDemo, messageOf, withQuery } from '@/lib/api';
 import type { Slot } from '@/lib/api-types';
@@ -114,7 +115,7 @@ export function setupNextAvailable() {
       for (const slot of slots) {
         const link = document.createElement('a');
         // Someone in two departments: open on the service step so the visitor decides which one.
-        link.href = withQuery('/book', {
+        link.href = pageLink('/book', {
           service: person.services[0],
           practitioner: person.id,
           date: clinicDate(slot.startAt),

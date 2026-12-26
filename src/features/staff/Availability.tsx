@@ -1,3 +1,4 @@
+import { link } from '@/lib/url';
 import { useState } from 'react';
 import { Icon } from '@/components/Icon';
 import { locationById, practitionerById, practitioners } from '@/data/catalog';
@@ -163,7 +164,7 @@ function Content() {
                           <li key={s.id}>
                             <a
                               className="slot slot--booked"
-                              href={withQuery('/staff/appointments', { q: s.reference })}
+                              href={link('/staff/appointments', { q: s.reference })}
                             >
                               <strong>{time}</strong>
                               <small>{s.reference}</small>

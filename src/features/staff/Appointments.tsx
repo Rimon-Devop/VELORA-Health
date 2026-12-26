@@ -1,3 +1,4 @@
+import { link } from '@/lib/url';
 import { useEffect, useState } from 'react';
 import { services } from '@/data/catalog';
 import { navigate, useLoad, useUrl } from '@/features/shared/hooks';
@@ -158,7 +159,7 @@ function Content() {
             <button className="btn btn--small" type="button" onClick={clear}>
               Clear filters
             </button>
-            <a className="btn btn--outline btn--small" href="/book">
+            <a className="btn btn--outline btn--small" href={link('/book')}>
               Make a demo booking
             </a>
           </div>

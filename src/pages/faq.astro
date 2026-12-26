@@ -1,4 +1,5 @@
 ---
+import { link } from '@/lib/url';
 import FaqList from '@/components/FaqList.astro';
 import { faq } from '@/data/faq';
 import Site from '@/layouts/Site.astro';
@@ -19,7 +20,7 @@ import Site from '@/layouts/Site.astro';
       <FaqList items={faq} openFirst />
       <p class="none" data-faq-none hidden>
         No answers match that search. Try “reschedule”, “email” or “location”, or see
-        <a href="/contact">help with the demo</a>.
+        <a href={link('/contact')}>help with the demo</a>.
       </p>
     </div>
   </div>

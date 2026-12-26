@@ -1,3 +1,4 @@
+import { link } from '@/lib/url';
 import { useEffect, useRef } from 'react';
 import { Icon } from '@/components/Icon';
 import { locationById, practitionerById, serviceById } from '@/data/catalog';
@@ -19,7 +20,7 @@ export function Confirmation({ reference }: { reference: string }) {
     return (
       <div className="panel-narrow">
         <Problem onRetry={reload}>{messageOf(error)}</Problem>
-        <a className="text-link" href="/book">
+        <a className="text-link" href={link('/book')}>
           Start another booking <Icon name="arrow-right" />
         </a>
       </div>
@@ -64,10 +65,10 @@ export function Confirmation({ reference }: { reference: string }) {
           </div>
         </dl>
         <div className="booking-actions">
-          <a className="btn" href={`/appointment/manage#${a.reference}`}>
+          <a className="btn" href={link(`/appointment/manage#${a.reference}`)}>
             Manage demo appointment
           </a>
-          <a className="btn btn--outline" href="/staff">
+          <a className="btn btn--outline" href={link('/staff')}>
             Open staff simulation
           </a>
         </div>

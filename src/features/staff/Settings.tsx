@@ -1,3 +1,4 @@
+import { link } from '@/lib/url';
 import { useState } from 'react';
 import { CLINIC_TIME_ZONE, SLOT_MINUTES } from '@/data/catalog';
 import { Dialog, Problem } from '@/features/shared/ui';
@@ -26,7 +27,7 @@ function Content() {
     setProblem(null);
     try {
       await startDemo(true);
-      window.location.assign('/staff');
+      window.location.assign(link('/staff'));
     } catch (failure) {
       setProblem(messageOf(failure));
       setBusy(false);
@@ -76,8 +77,8 @@ function Content() {
       )}
       <Panel title="Guide">
         <p>
-          The <a href="/demo">guided demo</a> walks through a booking from both sides.{' '}
-          <a href="/about-demo">About this demo</a> explains what is real and what is not.
+          The <a href={link('/demo')}>guided demo</a> walks through a booking from both sides.{' '}
+          <a href={link('/about-demo')}>About this demo</a> explains what is real and what is not.
         </p>
       </Panel>
       {asking && (

@@ -1,4 +1,5 @@
 ---
+import { link } from '@/lib/url';
 import BookingBand from '@/components/BookingBand.astro';
 import Icon from '@/components/Icon.astro';
 import Photo from '@/components/Photo.astro';
@@ -24,12 +25,12 @@ import Site from '@/layouts/Site.astro';
     <ol class="list">
       {services.map((service, index) => (
         <li>
-          <a class="photo" href={`/services/${service.id}`} tabindex="-1" aria-hidden="true">
+          <a class="photo" href={link(`/services/${service.id}`)} tabindex="-1" aria-hidden="true">
             <Photo id={service.image} alt="" sizes="(max-width: 800px) 90vw, 37vw" priority={index === 0} />
           </a>
           <div>
             <h2>
-              <a href={`/services/${service.id}`}>{service.title}</a>
+              <a href={link(`/services/${service.id}`)}>{service.title}</a>
             </h2>
             <p>{service.summary}</p>
             <dl>
@@ -50,7 +51,7 @@ import Site from '@/layouts/Site.astro';
                 </dd>
               </div>
             </dl>
-            <a class="text-link" href={`/book?service=${service.id}`}>
+            <a class="text-link" href={link(`/book?service=${service.id}`)}>
               View demo appointments <span class="sr-only">for {service.title}</span>
               <Icon name="arrow-out" />
             </a>
@@ -62,7 +63,7 @@ import Site from '@/layouts/Site.astro';
   <BookingBand
     title="Not sure where to begin?"
     text="Choose a clinic first and see which departments and practitioners have example times there."
-    href="/locations"
+    href={link('/locations')}
     action="Compare locations"
   />
 </Site>

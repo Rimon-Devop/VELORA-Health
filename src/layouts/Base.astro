@@ -1,4 +1,5 @@
 ---
+import { link } from '@/lib/url';
 import '@fontsource-variable/manrope/wght.css';
 import '@fontsource/cormorant-garamond/latin-400.css';
 import '@fontsource/cormorant-garamond/latin-400-italic.css';
@@ -29,14 +30,14 @@ const indexable = import.meta.env.PUBLIC_ALLOW_INDEXING === 'true' && !noindex;
     <meta name="description" content={description} />
     {!indexable && <meta name="robots" content="noindex, nofollow" />}
     <link rel="canonical" href={canonical} />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href={link('/favicon.svg')} type="image/svg+xml" />
     <meta name="theme-color" content="#1c3442" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="VELORA Health (fictional concept)" />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
-    <meta property="og:image" content={new URL('/og.jpg', Astro.site)} />
+    <meta property="og:image" content={new URL(link('/og.jpg'), Astro.site)} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
