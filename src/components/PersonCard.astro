@@ -12,12 +12,7 @@ const { person, heading: Heading = 'h3' } = Astro.props;
 const departments = person.services.map((id) => serviceById(id).title).join(', ');
 ---
 
-<article
-  class="person"
-  data-person={person.id}
-  data-services={person.services.join(' ')}
-  data-location={person.location}
->
+<article class="person" data-person={person.id}>
   <a class="portrait" href={`/practitioners/${person.id}`} tabindex="-1" aria-hidden="true">
     <Photo id={person.image} alt="" sizes="(max-width: 1050px) 46vw, 29vw" position="top" />
   </a>

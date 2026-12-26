@@ -1,0 +1,124 @@
+---
+import PersonCard from '@/components/PersonCard.astro';
+import { locations, practitioners, services } from '@/data/catalog';
+import Site from '@/layouts/Site.astro';
+---
+
+<Site
+  title="Practitioners"
+  description="Eight fictional practitioner profiles. Filter by department, clinic and demo availability."
+>
+  <div class="wrap">
+    <header class="page-head">
+      <h1 class="display-1">
+        Find the right
+        <br />
+        <em>person for you.</em>
+      </h1>
+      <p class="lede">
+        Choose by department, location or the next available time. Every profile in this demo is fictional.
+      </p>
+    </header>
+
+    <form class="filters" data-filters hidden>
+      <div>
+        <label for="f-service">Department</label>
+        <select id="f-service" name="service">
+          <option value="">All departments</option>
+          {services.map((service) => (
+            <option value={service.id}>{service.title}</option>
+          ))}
+        </select>
+      </div>
+      <div>
+        <label for="f-location">Clinic location</label>
+        <select id="f-location" name="location">
+          <option value="">Either location</option>
+          {locations.map((location) => (
+            <option value={location.id}>{location.name}</option>
+          ))}
+        </select>
+      </div>
+      <div>
+        <label for="f-when">Availability</label>
+        <select id="f-when" name="when" aria-describedby="when-help">
+          <option value="">Any time</option>
+          <option value="1">Within 1 day</option>
+          <option value="3">Within 3 days</option>
+          <option value="7">Within 7 days</option>
+        </select>
+      </div>
+      <button class="btn btn--outline" type="reset">
+        Clear filters
+      </button>
+      <p id="when-help">Checking availability starts your private demo workspace.</p>
+    </form>
+
+    <p class="count" role="status" data-count>
+      {practitioners.length} practitioners
+    </p>
+    <p class="notice notice--error" data-problem role="alert" hidden></p>
+    <div class="people directory">
+      {practitioners.map((person) => (
+        <PersonCard person={person} heading="h2" />
+      ))}
+    </div>
+    <div class="empty" data-empty hidden>
+      <h2 class="display-3">No practitioners match these filters.</h2>
+      <p>Try another clinic or a longer availability window.</p>
+      <button class="btn btn--outline" type="button" data-clear>
+        Clear filters
+      </button>
+    </div>
+  </div>
+</Site>
+
+<script>
+  import { setupDirectory } from '@/features/directory';
+  setupDirectory();
+</script>
+
+<style>
+  .filters {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr) auto;
+    align-items: end;
+    gap: 16px 18px;
+    padding: 22px 24px;
+    border: 1px solid var(--line);
+    background: #fff;
+  }
+  .filters p {
+    grid-column: 1 / -1;
+    font-size: 14px;
+  }
+  .count {
+    margin: 30px 0 20px;
+  }
+  .notice {
+    margin-bottom: 24px;
+  }
+  .directory {
+    padding-bottom: 100px;
+  }
+  .empty {
+    display: grid;
+    justify-items: start;
+    gap: 12px;
+    padding: 24px 0 120px;
+  }
+  @media (max-width: 800px) {
+    .filters {
+      grid-template-columns: 1fr 1fr;
+      padding: 18px;
+    }
+    .filters .btn {
+      min-height: 46px;
+    }
+  }
+  @media (max-width: 430px) {
+    .filters {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
