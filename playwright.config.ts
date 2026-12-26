@@ -11,7 +11,7 @@ export default defineConfig({
   fullyParallel: true,
   forbidOnly: Boolean(process.env.CI),
   retries: 0,
-  workers: 4,
+  workers: process.env.CI ? 2 : 4,
   reporter: [['list']],
   use: { baseURL, reducedMotion: 'reduce', trace: 'retain-on-failure' },
   projects: [

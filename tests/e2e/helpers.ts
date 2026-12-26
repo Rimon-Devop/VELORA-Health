@@ -5,11 +5,13 @@ import { expect, test as base, type Page } from '@playwright/test';
 export const test = base.extend<{ allowConsole: RegExp | null; watchdog: void }>({
   allowConsole: [null, { option: true }],
   watchdog: [
-    async ({ page, allowConsole }, use) => {
+    async ({ page, browserName, allowConsole }, use) => {
       const problems: string[] = [];
       page.on('pageerror', (error) => problems.push(String(error)));
       page.on('console', (message) => {
         const text = message.text().slice(0, 300);
+        // WebKit reports a request that ends because the page is left as an access control error.
+        if (browserName === 'webkit' && text.includes('due to access control checks')) return;
         if (message.type() === 'error' && !allowConsole?.test(text)) problems.push(text);
       });
       await use();

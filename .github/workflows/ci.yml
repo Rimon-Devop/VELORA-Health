@@ -5,9 +5,9 @@ on:
 permissions:
   contents: read
 jobs:
-  test:
+  checks:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
@@ -21,9 +21,37 @@ jobs:
       - run: npm run build
       - run: npm run db:start && npm run setup
       - run: npm test
-      - run: npx playwright install --with-deps chromium
-      - run: npm run test:e2e
-      - name: Other browser engines
-        run: |
-          npx playwright install --with-deps firefox webkit
-          OTHER_BROWSERS=1 npm run test:e2e -- --project=firefox --project=webkit
+
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - engine: chromium
+            projects: --project=desktop --project=mobile
+          - engine: firefox
+            projects: --project=firefox
+          - engine: webkit
+            projects: --project=webkit
+    name: ${{ matrix.engine }}
+    env:
+      OTHER_BROWSERS: '1'
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: npm run db:start
+      - run: npx playwright install --with-deps ${{ matrix.engine }}
+      - run: npm run test:e2e -- ${{ matrix.projects }}
+      - uses: actions/upload-artifact@v5
+        if: failure()
+        with:
+          name: traces-${{ matrix.engine }}
+          path: test-results
+          retention-days: 3
