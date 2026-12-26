@@ -46,6 +46,16 @@
     "preview": "astro preview",
     "check": "astro check",
     "lint": "eslint .",
-    "format": "prettier --write ."
+    "format": "prettier --write .",
+    "setup": "tsx scripts/setup-local.ts",
+    "db:start": "scripts/db-local.sh start",
+    "db:stop": "scripts/db-local.sh stop",
+    "db:migrate": "tsx scripts/migrate.ts",
+    "db:seed:generate": "tsx scripts/generate-seed.ts",
+    "staff:add": "tsx scripts/staff.ts",
+    "test": "vitest run",
+    "test:unit": "vitest run --project unit",
+    "test:db": "vitest run --project db",
+    "test:e2e": "playwright test"
   }
 }

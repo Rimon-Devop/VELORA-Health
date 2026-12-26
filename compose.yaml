@@ -1,0 +1,10 @@
+# Local development database. Alternative to scripts/db-local.sh.
+services:
+  db:
+    image: postgres:16
+    ports: ['127.0.0.1:54329:5432']
+    environment:
+      POSTGRES_PASSWORD: postgres
+    volumes: ['pg:/var/lib/postgresql/data']
+volumes:
+  pg:
