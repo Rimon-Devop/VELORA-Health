@@ -1,19 +1,10 @@
 import { z } from 'zod';
 import { locations, practitioners, services } from '@/data/catalog';
+import { getCookie, setCookie } from './cookies';
 import { connect, errorCode, toApiError, transaction, type Sql, type Tx } from './db';
 import type { Env } from './env';
 import { ApiError } from './errors';
-import {
-  assertSameOrigin,
-  getCookie,
-  json,
-  newToken,
-  parse,
-  readBody,
-  readQuery,
-  setCookie,
-  sha256,
-} from './http';
+import { assertSameOrigin, json, newToken, parse, readBody, readQuery, sha256 } from './http';
 import { processOutbox } from './notifications';
 import * as read from './queries';
 import { verifyPassword } from './staff-auth';
