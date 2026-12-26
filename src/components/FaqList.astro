@@ -1,0 +1,17 @@
+---
+import type { FaqItem } from '@/data/faq';
+interface Props {
+  items: FaqItem[];
+  openFirst?: boolean;
+}
+const { items, openFirst = false } = Astro.props;
+---
+
+<div class="accordion">
+  {items.map((item, index) => (
+    <details id={item.id} open={openFirst && index === 0} data-topic={item.topic}>
+      <summary>{item.question}</summary>
+      <p>{item.answer}</p>
+    </details>
+  ))}
+</div>

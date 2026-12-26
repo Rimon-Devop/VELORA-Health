@@ -1,0 +1,85 @@
+---
+import type { Practitioner } from '@/data/catalog';
+import { locationById, serviceById } from '@/data/catalog';
+import Icon from './Icon.astro';
+import Photo from './Photo.astro';
+
+interface Props {
+  person: Practitioner;
+  heading?: 'h2' | 'h3';
+}
+const { person, heading: Heading = 'h3' } = Astro.props;
+const departments = person.services.map((id) => serviceById(id).title).join(', ');
+---
+
+<article
+  class="person"
+  data-person={person.id}
+  data-services={person.services.join(' ')}
+  data-location={person.location}
+>
+  <a class="portrait" href={`/practitioners/${person.id}`} tabindex="-1" aria-hidden="true">
+    <Photo id={person.image} alt="" sizes="(max-width: 1050px) 46vw, 29vw" position="top" />
+  </a>
+  <Heading class="name">
+    <a href={`/practitioners/${person.id}`}>{person.name}</a>
+  </Heading>
+  <p>
+    {departments}
+    <br />
+    {locationById(person.location).name}
+  </p>
+  <p class="next" data-next hidden></p>
+  <a class="text-link" href={`/book?service=${person.services[0]}&practitioner=${person.id}`}>
+    View availability <span class="sr-only">for {person.name}</span>
+    <Icon name="arrow-out" />
+  </a>
+</article>
+
+<style>
+  .portrait {
+    display: block;
+    aspect-ratio: 4 / 4.4;
+    overflow: hidden;
+    background: #d5dace;
+  }
+  .portrait :global(img) {
+    transition: transform 0.25s ease;
+  }
+  .person:hover .portrait :global(img) {
+    transform: scale(1.015);
+  }
+  .name {
+    margin-top: 18px;
+    font-family: var(--sans);
+    font-size: 19px;
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+  }
+  .name a {
+    text-decoration: none;
+  }
+  .name a:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  p {
+    margin-top: 4px;
+    font-size: 15px;
+    line-height: 1.5;
+  }
+  .next {
+    color: var(--primary);
+    font-weight: 700;
+  }
+  @media (max-width: 430px) {
+    .name {
+      font-size: 16px;
+    }
+    p,
+    .text-link {
+      font-size: 14px;
+    }
+  }
+</style>

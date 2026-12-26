@@ -1,0 +1,60 @@
+---
+import type { Location } from '@/data/catalog';
+import Icon from './Icon.astro';
+import Photo from './Photo.astro';
+
+interface Props {
+  location: Location;
+  heading?: 'h2' | 'h3';
+}
+const { location, heading: Heading = 'h3' } = Astro.props;
+---
+
+<article class="card">
+  <a class="photo" href={`/locations/${location.id}`} tabindex="-1" aria-hidden="true">
+    <Photo id={location.image} alt="" sizes="(max-width: 800px) 90vw, 43vw" />
+  </a>
+  <div class="info">
+    <div>
+      <Heading class="display-3">
+        <a href={`/locations/${location.id}`}>{location.name}</a>
+      </Heading>
+      <p>{location.summary}</p>
+    </div>
+    <a class="btn btn--outline btn--small" href={`/book?location=${location.id}`}>
+      View times <span class="sr-only">at {location.name}</span>
+      <Icon name="arrow-out" />
+    </a>
+  </div>
+</article>
+
+<style>
+  .card {
+    border-bottom: 1px solid var(--line);
+  }
+  .photo {
+    display: block;
+    aspect-ratio: 3 / 2;
+    overflow: hidden;
+    background: var(--stone);
+  }
+  .info {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 21px 0 20px;
+  }
+  .info a {
+    text-decoration: none;
+  }
+  .info p {
+    margin-top: 6px;
+    font-size: 15px;
+    line-height: 1.5;
+  }
+  .btn {
+    flex: none;
+    gap: 10px;
+  }
+</style>

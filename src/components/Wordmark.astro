@@ -1,0 +1,64 @@
+---
+interface Props {
+  small?: boolean;
+}
+---
+
+<span class:list={['wordmark', { small: Astro.props.small }]}>
+  <svg viewBox="0 0 30 34" aria-hidden="true">
+    <path d="M14.6 32.4C6.4 27.6 1.2 17.5 2.6 7.6 3.6 1.7 9.6.9 12.6 6.2c3.5 6.4 4.7 16.8 2 26.2Z"></path>
+    <path d="M15.4 32.4c8.2-4.8 13.4-14.9 12-24.8-1-5.9-7-6.7-10-1.4-3.5 6.4-4.7 16.8-2 26.2Z"></path>
+  </svg>
+  <span class="name">
+    VELORA<small>HEALTH</small>
+  </span>
+</span>
+
+<style>
+  .wordmark {
+    display: inline-flex;
+    align-items: center;
+    gap: 13px;
+    white-space: nowrap;
+  }
+  svg {
+    width: 30px;
+    height: 34px;
+    fill: none;
+    stroke: var(--mark, var(--primary));
+    stroke-width: 1.7;
+    stroke-linejoin: round;
+  }
+  .name {
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: 0.13em;
+  }
+  small {
+    display: block;
+    margin-top: 6px;
+    font-size: 8.5px;
+    font-weight: 700;
+    letter-spacing: 0.55em;
+  }
+  .small svg {
+    width: 24px;
+    height: 28px;
+  }
+  .small .name {
+    font-size: 21px;
+  }
+  @media (max-width: 800px) {
+    .wordmark {
+      gap: 10px;
+    }
+    svg {
+      width: 25px;
+      height: 29px;
+    }
+    .name {
+      font-size: 23px;
+    }
+  }
+</style>

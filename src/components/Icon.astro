@@ -1,0 +1,10 @@
+---
+import { iconPaths, type IconName } from '@/lib/icons';
+interface Props {
+  name: IconName;
+}
+---
+
+<svg class="icon" viewBox="0 0 16 16" aria-hidden="true">
+  <path d={iconPaths[Astro.props.name]}></path>
+</svg>

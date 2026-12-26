@@ -1,0 +1,48 @@
+---
+import { photo } from '@/lib/photo';
+
+interface Props {
+  id: string;
+  alt: string;
+  sizes: string;
+  /** Loads eagerly with high priority. Use for the largest above-the-fold image only. */
+  priority?: boolean;
+  /** Alternative photo below 800px. */
+  mobileId?: string;
+  position?: string;
+}
+const { id, alt, sizes, priority = false, mobileId, position } = Astro.props;
+const main = photo(id);
+const mobile = mobileId ? photo(mobileId) : null;
+---
+
+<picture>
+  {mobile && (
+    <>
+      <source media="(max-width: 800px)" type="image/avif" srcset={mobile.srcset('avif')} sizes="90vw" />
+      <source media="(max-width: 800px)" type="image/webp" srcset={mobile.srcset('webp')} sizes="90vw" />
+    </>
+  )}
+  <source type="image/avif" srcset={main.srcset('avif')} sizes={sizes} />
+  <img
+    src={main.src}
+    srcset={main.srcset('webp')}
+    sizes={sizes}
+    alt={alt}
+    width={main.width}
+    height={main.height}
+    loading={priority ? 'eager' : 'lazy'}
+    fetchpriority={priority ? 'high' : undefined}
+    decoding="async"
+    data-position={position}
+  />
+</picture>
+
+<style>
+  img[data-position='top'] {
+    object-position: 50% 18%;
+  }
+  img[data-position='low'] {
+    object-position: 50% 70%;
+  }
+</style>

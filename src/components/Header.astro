@@ -1,0 +1,184 @@
+---
+import Icon from './Icon.astro';
+import Wordmark from './Wordmark.astro';
+
+const links = [
+  ['/services', 'Services'],
+  ['/practitioners', 'Practitioners'],
+  ['/locations', 'Locations'],
+  ['/your-visit', 'Your visit'],
+  ['/faq', 'FAQ'],
+] as const;
+const path = Astro.url.pathname.replace(/\.html$/, '');
+const current = (href: string) => (path === href ? 'page' : path.startsWith(`${href}/`) ? 'true' : undefined);
+---
+
+<div class="demo-bar on-dark">
+  <p class="wrap">
+    Portfolio demo. No real medical services. <a href="/about-demo">About this demo</a>
+  </p>
+</div>
+<header class="site-header">
+  <div class="wrap inner">
+    <a class="brand" href="/" aria-label="VELORA Health home">
+      <Wordmark />
+    </a>
+    <nav class="desktop" aria-label="Main">
+      {links.map(([href, label]) => (
+        <a href={href} aria-current={current(href)}>
+          {label}
+        </a>
+      ))}
+    </nav>
+    <a class="btn cta" href="/book">
+      Book a demo appointment <Icon name="arrow-out" />
+    </a>
+    <details class="mobile" data-menu>
+      <summary>Menu</summary>
+      <nav aria-label="Main">
+        {links.map(([href, label]) => (
+          <a href={href} aria-current={current(href)}>
+            {label}
+          </a>
+        ))}
+        <a class="btn" href="/book">
+          Book a demo appointment <Icon name="arrow-out" />
+        </a>
+      </nav>
+    </details>
+  </div>
+</header>
+
+<script>
+  const menu = document.querySelector<HTMLDetailsElement>('[data-menu]');
+  if (menu) {
+    const summary = menu.querySelector('summary');
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && menu.open) {
+        menu.open = false;
+        summary?.focus();
+      }
+    });
+    document.addEventListener('click', (event) => {
+      if (menu.open && !menu.contains(event.target as Node)) menu.open = false;
+    });
+    menu.addEventListener('focusout', (event) => {
+      if (event.relatedTarget && !menu.contains(event.relatedTarget as Node)) menu.open = false;
+    });
+  }
+</script>
+
+<style>
+  .demo-bar {
+    background: var(--navy);
+  }
+  .demo-bar p {
+    padding-block: 8px;
+    color: #dfe7e3;
+    font-size: 13px;
+    line-height: 1.45;
+  }
+  .demo-bar a {
+    color: #fff;
+    font-weight: 700;
+    text-underline-offset: 3px;
+  }
+  .site-header {
+    position: relative;
+    z-index: 20;
+    border-bottom: 1px solid var(--line);
+  }
+  .inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 28px;
+    height: 92px;
+  }
+  .brand {
+    text-decoration: none;
+  }
+  .desktop {
+    display: flex;
+    gap: clamp(16px, 2.7vw, 40px);
+  }
+  .desktop a {
+    padding: 10px 0;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+  }
+  .desktop a:hover,
+  .desktop a[aria-current] {
+    border-color: var(--primary);
+    color: var(--primary);
+  }
+  .cta {
+    font-size: 14px;
+  }
+  .mobile {
+    display: none;
+  }
+  @media (max-width: 1050px) {
+    .inner {
+      gap: 16px;
+    }
+    .cta {
+      gap: 10px;
+      padding-inline: 16px;
+    }
+  }
+  @media (max-width: 900px) {
+    .inner {
+      height: 73px;
+    }
+    .desktop,
+    .inner > .cta {
+      display: none;
+    }
+    .mobile {
+      display: block;
+    }
+    .mobile summary {
+      display: grid;
+      place-items: center;
+      min-height: 44px;
+      padding: 0 16px;
+      border: 1px solid var(--control);
+      font-size: 14px;
+      font-weight: 700;
+      list-style: none;
+    }
+    .mobile summary::-webkit-details-marker {
+      display: none;
+    }
+    .mobile[open] summary {
+      background: var(--navy);
+      color: #fff;
+    }
+    .mobile nav {
+      position: absolute;
+      inset: 100% 0 auto;
+      display: grid;
+      padding: 8px 5% 24px;
+      background: var(--paper);
+      border-block: 1px solid var(--line);
+      box-shadow: var(--shadow);
+    }
+    .mobile nav a:not(.btn) {
+      padding: 14px 0;
+      border-bottom: 1px solid var(--line);
+      font-family: var(--serif);
+      font-size: 27px;
+      line-height: 1.15;
+      text-decoration: none;
+    }
+    .mobile nav a[aria-current] {
+      color: var(--primary);
+    }
+    .mobile .btn {
+      margin-top: 20px;
+    }
+  }
+</style>
