@@ -1,0 +1,156 @@
+{
+  "A01": {
+    "stem": "a01-hero-reception-desktop",
+    "width": 1408,
+    "height": 1760,
+    "widths": [480, 800, 1200, 1408],
+    "sha256": "e52c51274bcb50c463dc0e15dddea969cb09d5eca31761f5f36531ebbc1bd21e"
+  },
+  "A02": {
+    "stem": "a02-hero-reception-mobile",
+    "width": 1792,
+    "height": 1344,
+    "widths": [480, 800, 1200, 1792],
+    "sha256": "ef93915be584532b4ce73f0623db35d1368c4dfeca2efe7b9b5798df642d486f"
+  },
+  "A03": {
+    "stem": "a03-first-visit-lounge",
+    "width": 1408,
+    "height": 1760,
+    "widths": [480, 800, 1200, 1408],
+    "sha256": "637d339f61d2b2ae4f60b1b48ed0a67a35ddf9e1fc65e9bda53456dabe732a89"
+  },
+  "A04": {
+    "stem": "a04-clinic-corridor",
+    "width": 1920,
+    "height": 1280,
+    "widths": [480, 800, 1200, 1920],
+    "sha256": "40bb859df527d604efddb1726e8e4c17707eee310eeaf0ab8f37fd5ad75a9e60"
+  },
+  "A05": {
+    "stem": "a05-general-practice",
+    "width": 1792,
+    "height": 1344,
+    "widths": [480, 800, 1200, 1792],
+    "sha256": "d4e4f4e3c50abed4ddc893578a8337aad806a092d989e8021f2847805df4189d"
+  },
+  "A06": {
+    "stem": "a06-dental-care",
+    "width": 1792,
+    "height": 1344,
+    "widths": [480, 800, 1200, 1792],
+    "sha256": "26555d17392fe931715036b80ef0d37cb4a4cc3187e5b043dc5343c5fea6d897"
+  },
+  "A07": {
+    "stem": "a07-dermatology",
+    "width": 1792,
+    "height": 1344,
+    "widths": [480, 800, 1200, 1792],
+    "sha256": "6a0be679d53aad85031b93e501287ec207bb6d3b9b6592a9c29547a6bf5a4370"
+  },
+  "A08": {
+    "stem": "a08-physiotherapy",
+    "width": 1792,
+    "height": 1344,
+    "widths": [480, 800, 1200, 1792],
+    "sha256": "87e07e53378b6337a48dfc099b70984f1229f9a4e43d4e1cb607a65d1a580dc8"
+  },
+  "A09": {
+    "stem": "a09-womens-health",
+    "width": 1792,
+    "height": 1344,
+    "widths": [480, 800, 1200, 1792],
+    "sha256": "0525110068911249b0b950d5fbef3d019fc32bd8cfb53d3b192f532278cbbd27"
+  },
+  "A10": {
+    "stem": "a10-preventive-health",
+    "width": 1792,
+    "height": 1344,
+    "widths": [480, 800, 1200, 1792],
+    "sha256": "45ea89ea5a03a1439306843673c8a833674fa9529099068a1fb2e306a6e0fddd"
+  },
+  "A11": {
+    "stem": "a11-north-quarter-exterior",
+    "width": 1920,
+    "height": 1280,
+    "widths": [480, 800, 1200, 1920],
+    "sha256": "5ad3ca13a166c4c44827a9a4d73fa0eddaf5f00e25ce761beebca07c47da38fb"
+  },
+  "A12": {
+    "stem": "a12-garden-quarter-exterior",
+    "width": 1920,
+    "height": 1280,
+    "widths": [480, 800, 1200, 1920],
+    "sha256": "537b21a1af686cab1e50ae28ff69fe51851cc88fee108cd9f8fc18211c8153b5"
+  },
+  "A13": {
+    "stem": "a13-garden-quarter-reception",
+    "width": 1792,
+    "height": 1344,
+    "widths": [480, 800, 1200, 1792],
+    "sha256": "c0ba8d925f715ca9e7fe1902bce7864576ab3c4416d46ef999070d69a5683dd8"
+  },
+  "A14": {
+    "stem": "a14-brand-material-detail",
+    "width": 1920,
+    "height": 1280,
+    "widths": [480, 800, 1200, 1920],
+    "sha256": "856e278ebb65411b9d59ef2114b1fde4ef7550d443728fd9ce2377230b6dc011"
+  },
+  "A15": {
+    "stem": "a15-elise-van-dalen",
+    "width": 1408,
+    "height": 1760,
+    "widths": [320, 640, 960],
+    "sha256": "733c1e5fa19a0c090271882c5cbae65947a1ad6436e698fa844a24906f695eb3"
+  },
+  "A16": {
+    "stem": "a16-marcus-reed",
+    "width": 1408,
+    "height": 1760,
+    "widths": [320, 640, 960],
+    "sha256": "77dcd52911a16d3b11625d0b4232f54720c3e490f07a75dd32eb9183117369d8"
+  },
+  "A17": {
+    "stem": "a17-amara-nordin",
+    "width": 1408,
+    "height": 1760,
+    "widths": [320, 640, 960],
+    "sha256": "614845294338649727e9ac189c45814d4be01c08f4703f0e876769c193d42b6e"
+  },
+  "A18": {
+    "stem": "a18-milo-fernandes",
+    "width": 1408,
+    "height": 1760,
+    "widths": [320, 640, 960],
+    "sha256": "7947617142664e704ad18151966a2ab02c9be845c5bc32155b3a13fc39909353"
+  },
+  "A19": {
+    "stem": "a19-sofia-laurent",
+    "width": 1408,
+    "height": 1760,
+    "widths": [320, 640, 960],
+    "sha256": "051d0fafb769f7b5f13673f5b3793adde8d722b614b72c354f401d376019eb93"
+  },
+  "A20": {
+    "stem": "a20-hana-ishikawa",
+    "width": 1408,
+    "height": 1760,
+    "widths": [320, 640, 960],
+    "sha256": "02647dd2ef376358aaccb5f273b83761dde4a29145a4841096be65dc4038c8f9"
+  },
+  "A21": {
+    "stem": "a21-noah-bennett",
+    "width": 1408,
+    "height": 1760,
+    "widths": [320, 640, 960],
+    "sha256": "c2a721e2cdf5226b6ecbf6da8e26e8b3befee948d9b3de7bf41df5d128f4f137"
+  },
+  "A22": {
+    "stem": "a22-leila-rahman",
+    "width": 1408,
+    "height": 1760,
+    "widths": [320, 640, 960],
+    "sha256": "6d345dc32d23a729c7be0a0f02d7627553a1e7da238d358a145ad9c2386ae8cb"
+  }
+}
