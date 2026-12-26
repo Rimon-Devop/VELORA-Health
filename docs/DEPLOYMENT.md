@@ -7,8 +7,8 @@ There are two ways to run VELORA online.
 The browser edition runs the API code and PostgreSQL inside the visitor's browser. It needs no account besides GitHub.
 
 1. In the repository settings, open **Pages**.
-2. Under **Build and deployment**, choose **Deploy from a branch**, then `main` and `/ (root)`, and save.
-3. After a minute or two the site is at <https://rimon-devop.github.io/VELORA-Health/>.
+2. Under **Build and deployment**, choose **GitHub Actions**. The workflow `.github/workflows/pages.yml` publishes every push to `main`.
+3. After a minute or two (or after starting the **Pages** workflow by hand) the site is at <https://rimon-devop.github.io/VELORA-Health/>.
 
 To publish a change, run `npm run publish:pages`, commit the changed files and push `main`. A GitHub workflow checks that the published files match the source.
 

@@ -80,7 +80,7 @@ The browser tests need Chromium: `npx playwright install chromium`. Results of t
 
 ## Deploy
 
-- **GitHub Pages:** publish from `main`, folder `/ (root)`.
+- **GitHub Pages:** the Pages workflow publishes every push to `main`.
 - **Hosted version:** Cloudflare Workers plus a PostgreSQL database. This one has not been deployed.
 
 The steps for both are in [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
