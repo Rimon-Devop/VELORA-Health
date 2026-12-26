@@ -1,0 +1,60 @@
+---
+import Login from '@/features/staff/Login';
+import Site from '@/layouts/Site.astro';
+import '@/styles/app.css';
+---
+
+<Site title="Authorized staff access" description="Sign-in for accounts with a staff membership." noindex>
+  <div class="wrap login">
+    <section>
+      <h1 class="display-2">Authorized staff access</h1>
+      <p class="lede">
+        This is separate from the public staff simulation. It opens a protected workspace for accounts that
+        the project owner has added.
+      </p>
+      <Login client:load />
+    </section>
+    <aside>
+      <h2>Just looking around?</h2>
+      <p>The staff simulation shows the same screens with your own fictional data. No account is needed.</p>
+      <a class="btn btn--outline" href="/staff">
+        Open staff simulation
+      </a>
+    </aside>
+  </div>
+</Site>
+
+<style>
+  .login {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 380px;
+    align-items: start;
+    gap: 6vw;
+    padding-block: clamp(44px, 6vw, 88px) 110px;
+  }
+  .lede {
+    margin-top: 20px;
+  }
+  .login :global(.login-form) {
+    display: grid;
+    gap: 18px;
+    max-width: 420px;
+    margin-top: 34px;
+  }
+  aside {
+    display: grid;
+    justify-items: start;
+    gap: 14px;
+    padding: 28px;
+    background: var(--soft-green);
+  }
+  aside h2 {
+    font-size: 34px;
+  }
+  @media (max-width: 900px) {
+    .login {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 48px;
+    }
+  }
+</style>

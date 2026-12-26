@@ -1,0 +1,72 @@
+---
+import Icon from '@/components/Icon.astro';
+import Wordmark from '@/components/Wordmark.astro';
+import '@/styles/app.css';
+import '@/styles/staff.css';
+import Base from './Base.astro';
+
+interface Props {
+  title: string;
+}
+const { title } = Astro.props;
+const links = [
+  ['/staff', 'Overview'],
+  ['/staff/calendar', 'Calendar'],
+  ['/staff/appointments', 'Appointments'],
+  ['/staff/availability', 'Availability'],
+  ['/staff/contacts', 'Demo contacts'],
+  ['/staff/activity', 'Activity'],
+  ['/staff/settings', 'Settings'],
+] as const;
+const path = Astro.url.pathname.replace(/(\/index)?\.html$/, '').replace(/\/$/, '');
+const current = (href: string) => (href === path ? 'page' : undefined);
+---
+
+<Base
+  title={`${title}, staff`}
+  description="Fictional staff workspace of the VELORA Health portfolio demo."
+  noindex
+>
+  <div class="staff">
+    <aside class="staff-side on-dark">
+      <a class="home" href="/">
+        <Wordmark />
+        <span class="sr-only">home</span>
+      </a>
+      <p class="side-note">Fictional data only. No real patients.</p>
+      <nav class="staff-nav" aria-label="Staff">
+        {links.map(([href, label]) => (
+          <a href={href} aria-current={current(href)}>
+            {label}
+          </a>
+        ))}
+      </nav>
+      <nav class="side-links" aria-label="Demo">
+        <a href="/book">
+          Make a demo booking <Icon name="arrow-out" />
+        </a>
+        <a href="/appointment/manage">
+          Visitor view <Icon name="arrow-out" />
+        </a>
+      </nav>
+      <details class="staff-menu">
+        <summary>Menu</summary>
+        <nav aria-label="Staff menu">
+          {links.map(([href, label]) => (
+            <a href={href} aria-current={current(href)}>
+              {label}
+            </a>
+          ))}
+          <a href="/book">Make a demo booking</a>
+          <a href="/appointment/manage">Visitor view</a>
+        </nav>
+      </details>
+    </aside>
+    <main id="main" class="staff-main" tabindex="-1">
+      <noscript>
+        <p class="notice">The staff screens need JavaScript to read your demo workspace.</p>
+      </noscript>
+      <slot />
+    </main>
+  </div>
+</Base>
