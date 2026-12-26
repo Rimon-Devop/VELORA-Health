@@ -4,6 +4,7 @@
  */
 import { randomBytes, randomUUID } from 'node:crypto';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { parseEnv } from 'node:util';
 import postgres from 'postgres';
 import { migrate } from './migrate';
 import { addStaff } from './staff';
@@ -24,22 +25,14 @@ await migrate(admin.href);
 if (existsSync('.dev.vars')) {
   console.log('.dev.vars already exists and was left alone');
 } else {
-  const password = randomBytes(18).toString('base64url');
   const app = new URL(admin);
   app.username = 'velora_app';
-  app.password = password;
-  const users = (['admin', 'reception', 'viewer'] as const).map((role) => ({
+  app.password = randomBytes(18).toString('base64url');
+  const users = ['admin', 'reception', 'viewer'].map((role) => ({
     id: randomUUID(),
     email: `${role}@velora.example`,
     password: randomBytes(12).toString('base64url'),
   }));
-  const db = postgres(admin.href, { max: 1 });
-  await db.unsafe(`alter role velora_app login password '${password}'`);
-  await db.end();
-  for (const user of users) {
-    const role = user.email.split('@')[0]!;
-    await addStaff(admin.href, user.id, role, `Local ${role}`);
-  }
   writeFileSync(
     '.dev.vars',
     [
@@ -54,5 +47,16 @@ if (existsSync('.dev.vars')) {
   );
   console.log('Wrote .dev.vars. Local staff passwords are in LOCAL_STAFF_USERS.');
 }
-if (process.argv.includes('--show-staff'))
-  console.log(readFileSync('.dev.vars', 'utf8').match(/LOCAL_STAFF_USERS='(.*)'/)?.[1]);
+
+// Bring the database in line with .dev.vars, also after it was dropped and created again.
+const settings = parseEnv(readFileSync('.dev.vars', 'utf8'));
+const password = decodeURIComponent(new URL(settings.DATABASE_URL!).password);
+if (!/^[\w-]+$/.test(password)) throw new Error('The database password in .dev.vars has unexpected characters.');
+const db = postgres(admin.href, { max: 1 });
+await db.unsafe(`alter role velora_app login password '${password}'`);
+await db.end();
+for (const user of JSON.parse(settings.LOCAL_STAFF_USERS ?? '[]') as { id: string; email: string }[]) {
+  const role = user.email.split('@')[0]!;
+  await addStaff(admin.href, user.id, role, `Local ${role}`);
+}
+if (process.argv.includes('--show-staff')) console.log(settings.LOCAL_STAFF_USERS);
