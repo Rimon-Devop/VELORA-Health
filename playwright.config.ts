@@ -21,6 +21,13 @@ export default defineConfig({
       testMatch: /journey|staff/,
       use: { ...devices['Desktop Chrome'], viewport: { width: 390, height: 844 }, hasTouch: true },
     },
+    // Needs `npx playwright install firefox webkit`. Continuous integration runs these.
+    ...(process.env.OTHER_BROWSERS
+      ? [
+          { name: 'firefox', testMatch: /journey|staff/, use: { ...devices['Desktop Firefox'] } },
+          { name: 'webkit', testMatch: /journey|staff/, use: { ...devices['Desktop Safari'] } },
+        ]
+      : []),
   ],
   webServer: {
     command: 'npx wrangler dev --port 4399',

@@ -23,3 +23,7 @@ jobs:
       - run: npm test
       - run: npx playwright install --with-deps chromium
       - run: npm run test:e2e
+      - name: Other browser engines
+        run: |
+          npx playwright install --with-deps firefox webkit
+          OTHER_BROWSERS=1 npm run test:e2e -- --project=firefox --project=webkit
