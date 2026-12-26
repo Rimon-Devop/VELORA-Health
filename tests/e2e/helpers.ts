@@ -7,12 +7,14 @@ export const test = base.extend<{ allowConsole: RegExp | null; watchdog: void }>
   watchdog: [
     async ({ page, browserName, allowConsole }, use) => {
       const problems: string[] = [];
-      page.on('pageerror', (error) => problems.push(String(error)));
-      page.on('console', (message) => {
-        const text = message.text().slice(0, 300);
+      const note = (text: string) => {
         // WebKit reports a request that ends because the page is left as an access control error.
-        if (browserName === 'webkit' && text.includes('due to access control checks')) return;
-        if (message.type() === 'error' && !allowConsole?.test(text)) problems.push(text);
+        const left = browserName === 'webkit' && text.includes('due to access control checks');
+        if (!left && !allowConsole?.test(text)) problems.push(text.slice(0, 300));
+      };
+      page.on('pageerror', (error) => note(String(error)));
+      page.on('console', (message) => {
+        if (message.type() === 'error') note(message.text());
       });
       await use();
       expect(problems).toEqual([]);
