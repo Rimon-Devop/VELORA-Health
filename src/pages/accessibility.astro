@@ -1,0 +1,51 @@
+---
+import Text from '@/layouts/Text.astro';
+---
+
+<Text
+  title="Accessibility"
+  description="What was checked in the VELORA Health demo, how, and what was not."
+  intro="VELORA's interface is designed with accessible navigation, readable content and straightforward task flows. This page says what was tested and what was not."
+>
+  <h2>What we aimed for</h2>
+  <p>
+    The target is WCAG 2.2 level AA. This is a design target, not a certificate: nobody independent has
+    audited the site.
+  </p>
+
+  <h2>What was checked</h2>
+  <ul>
+    <li>
+      Every page and the main booking and staff screens, with the automated axe rules for WCAG A and AA.
+    </li>
+    <li>A complete booking using only the keyboard, including where the focus goes after each step.</li>
+    <li>
+      Dialogs: focus stays inside, Escape closes them and focus returns to the control that opened them.
+    </li>
+    <li>Layouts at 320, 390, 768 and 1440 pixels wide, without sideways scrolling.</li>
+    <li>Public pages with JavaScript switched off. They remain readable.</li>
+    <li>The reduced-motion setting, which turns transitions off.</li>
+  </ul>
+
+  <h2>What was not checked</h2>
+  <ul>
+    <li>A session with a screen reader such as NVDA, JAWS or VoiceOver.</li>
+    <li>Testing with people who use assistive technology.</li>
+    <li>Browsers other than Chromium.</li>
+  </ul>
+
+  <h2>Good to know</h2>
+  <ul>
+    <li>
+      The calendar has an agenda view that lists the same appointments as plain text. Narrow screens always
+      use it.
+    </li>
+    <li>Statuses are written out and never shown by colour alone.</li>
+    <li>Booking and the staff screens need JavaScript, because times are read live.</li>
+  </ul>
+
+  <p>
+    The commands and results are in the
+    <a href="https://github.com/Rimon-Devop/VELORA-Health/blob/main/docs/TEST_REPORT.md">test report</a>.
+  </p>
+</Text>

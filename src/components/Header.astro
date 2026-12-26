@@ -13,15 +13,16 @@ const path = Astro.url.pathname.replace(/\.html$/, '');
 const current = (href: string) => (path === href ? 'page' : path.startsWith(`${href}/`) ? 'true' : undefined);
 ---
 
-<div class="demo-bar on-dark">
+<aside class="demo-bar on-dark" aria-label="Demo notice">
   <p class="wrap">
     Portfolio demo. No real medical services. <a href="/about-demo">About this demo</a>
   </p>
-</div>
+</aside>
 <header class="site-header">
   <div class="wrap inner">
-    <a class="brand" href="/" aria-label="VELORA Health home">
+    <a class="brand" href="/">
       <Wordmark />
+      <span class="sr-only">home</span>
     </a>
     <nav class="desktop" aria-label="Main">
       {links.map(([href, label]) => (
