@@ -1,0 +1,33 @@
+---
+import BookingApp from '@/features/booking/BookingApp';
+import Site from '@/layouts/Site.astro';
+import '@/styles/app.css';
+import '@/styles/booking.css';
+---
+
+<Site
+  title="Book a demo appointment"
+  description="Choose a fictional service, clinic and time. No personal details are collected."
+  noindex
+>
+  <div class="wrap">
+    <header class="page-head">
+      <h1 class="display-1">
+        Find a time that
+        <br />
+        works for you.
+      </h1>
+      <p class="lede">
+        Four short steps. Times come from a demo workspace that is private to this browser and removed after
+        24 hours.
+      </p>
+    </header>
+    <noscript>
+      <p class="notice">
+        Booking needs JavaScript, because times are checked live. You can still read about our
+        <a href="/services">services</a> and <a href="/practitioners">practitioners</a>.
+      </p>
+    </noscript>
+    <BookingApp client:load />
+  </div>
+</Site>

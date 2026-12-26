@@ -1,0 +1,22 @@
+---
+import ManageApp from '@/features/booking/ManageApp';
+import Site from '@/layouts/Site.astro';
+import '@/styles/app.css';
+import '@/styles/booking.css';
+---
+
+<Site
+  title="Your demo appointments"
+  description="View, move or cancel the demo appointments made in this browser."
+  noindex
+>
+  <div class="wrap manage-page">
+    <header class="page-head">
+      <h1 class="display-1">Your demo appointments.</h1>
+    </header>
+    <noscript>
+      <p class="notice">This page needs JavaScript to read your demo workspace.</p>
+    </noscript>
+    <ManageApp client:load />
+  </div>
+</Site>
