@@ -20,7 +20,7 @@ import Site from '@/layouts/Site.astro';
       </p>
     </header>
 
-    <form class="filters" data-filters hidden>
+    <form class="filters" data-filters>
       <div>
         <label for="f-service">Department</label>
         <select id="f-service" name="service">
@@ -79,6 +79,12 @@ import Site from '@/layouts/Site.astro';
 </script>
 
 <style>
+  /* The filters need JavaScript. Without it the full list stays. */
+  @media (scripting: none) {
+    .filters {
+      display: none !important;
+    }
+  }
   .filters {
     display: grid;
     grid-template-columns: repeat(3, 1fr) auto;

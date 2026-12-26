@@ -9,7 +9,7 @@ import Site from '@/layouts/Site.astro';
     <header>
       <h1 class="display-1">Here to help.</h1>
       <p class="lede">Answers about the demo's appointment experience.</p>
-      <form class="search" role="search" data-faq-search hidden>
+      <form class="search" role="search" data-faq-search>
         <label for="faq-q">Search the answers</label>
         <input id="faq-q" type="search" autocomplete="off" />
         <p role="status" data-faq-status></p>
@@ -31,7 +31,6 @@ import Site from '@/layouts/Site.astro';
   const status = document.querySelector('[data-faq-status]');
   const none = document.querySelector<HTMLElement>('[data-faq-none]');
   if (form && status && none) {
-    form.hidden = false;
     form.addEventListener('submit', (event) => event.preventDefault());
     form.querySelector('input')?.addEventListener('input', (event) => {
       const words = (event.target as HTMLInputElement).value.toLowerCase().split(/\s+/).filter(Boolean);
@@ -50,6 +49,11 @@ import Site from '@/layouts/Site.astro';
 </script>
 
 <style>
+  @media (scripting: none) {
+    .search {
+      display: none;
+    }
+  }
   .layout {
     display: grid;
     grid-template-columns: 0.85fr 1.15fr;

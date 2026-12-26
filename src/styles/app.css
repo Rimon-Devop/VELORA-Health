@@ -2,6 +2,10 @@
 .loading {
   padding: 24px 0;
 }
+/* While a whole screen loads, keep the footer below the fold so nothing jumps. */
+astro-island > .loading {
+  min-height: 100vh;
+}
 .hint {
   font-size: 15px;
 }

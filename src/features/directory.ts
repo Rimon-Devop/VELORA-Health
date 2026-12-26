@@ -84,7 +84,6 @@ export function setupDirectory() {
     void apply();
   });
   fromUrl();
-  form.hidden = false;
   void apply();
 }
 
