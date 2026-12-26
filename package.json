@@ -1,0 +1,51 @@
+{
+  "name": "velora-health",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Independent fictional clinic website and appointment operations demo by Sikder Creative Agency.",
+  "author": "Noor Sikder Rimon, Sikder Creative Agency",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "dependencies": {
+    "@astrojs/cloudflare": "14.4.11",
+    "@astrojs/react": "7.1.11",
+    "@fontsource-variable/manrope": "6.0.0",
+    "@fontsource/cormorant-garamond": "6.0.0",
+    "astro": "7.5.3",
+    "postgres": "4.3.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "@axe-core/playwright": "4.14.1",
+    "@cloudflare/workers-types": "5.20261223.1",
+    "@playwright/test": "1.63.0",
+    "@types/node": "26.6.12",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "eslint": "10.17.0",
+    "eslint-plugin-astro": "3.2.3",
+    "eslint-plugin-react-hooks": "7.1.1",
+    "globals": "17.15.1",
+    "prettier": "3.10.3",
+    "prettier-plugin-astro": "1.1.2",
+    "sharp": "0.35.6",
+    "tsx": "4.23.16",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.77.0",
+    "vitest": "5.1.2",
+    "wrangler": "4.177.0"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "lint": "eslint .",
+    "format": "prettier --write ."
+  }
+}

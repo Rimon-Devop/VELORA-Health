@@ -1,0 +1,8 @@
+dist
+.astro
+.local
+node_modules
+package-lock.json
+public
+supabase/seed.sql
+docs/spec

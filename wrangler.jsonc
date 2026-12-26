@@ -1,0 +1,18 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "velora-health",
+  "main": "src/worker.ts",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": {
+    "binding": "ASSETS",
+    "directory": "./dist",
+    "not_found_handling": "404-page",
+    "html_handling": "drop-trailing-slash"
+  },
+  "observability": { "enabled": true },
+  // Every five minutes: process due notification previews and remove expired demo workspaces.
+  "triggers": { "crons": ["*/5 * * * *"] }
+  // Secrets (set with `wrangler secret put`): DATABASE_URL, RATE_LIMIT_SALT,
+  // and, for genuine staff access, SUPABASE_URL and SUPABASE_ANON_KEY.
+}
