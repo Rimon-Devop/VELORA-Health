@@ -1,0 +1,172 @@
+---
+import BookingBand from '@/components/BookingBand.astro';
+import Photo from '@/components/Photo.astro';
+import Site from '@/layouts/Site.astro';
+
+const steps = [
+  [
+    'Choose a department.',
+    'Start from a service, a practitioner or a clinic. Your choice follows you into booking.',
+  ],
+  [
+    'Find a practitioner and available time.',
+    'Pick someone specific, or take the first available time across the team.',
+  ],
+  [
+    'Confirm with a synthetic demo profile.',
+    'No names, contact details or health information are ever asked for.',
+  ],
+  [
+    'Manage your fictional appointment.',
+    'Use the reference in your own demo session to choose a new time or cancel.',
+  ],
+] as const;
+---
+
+<Site
+  title="Your visit"
+  description="How a demo appointment works at the fictional VELORA clinics, from choosing a department to arrival."
+>
+  <div class="wrap top">
+    <header>
+      <h1 class="display-1">
+        Plan your visit, <em>simply.</em>
+      </h1>
+      <p class="lede">
+        Every appointment begins with a clear understanding of the time, location and service you selected.
+        Explore how the VELORA demonstration works.
+      </p>
+    </header>
+    <div class="lounge">
+      <Photo
+        id="A03"
+        alt="Waiting lounge with linen sofas, a round oak table and tall windows onto planting"
+        sizes="(max-width: 800px) 90vw, 42vw"
+        position="low"
+        priority
+      />
+    </div>
+  </div>
+  <div class="wrap">
+    <section class="section" aria-labelledby="steps">
+      <h2 class="display-2" id="steps">
+        From choice to confirmation
+      </h2>
+      <ol class="steps">
+        {steps.map(([title, text]) => (
+          <li>
+            <h3>{title}</h3>
+            <p>{text}</p>
+          </li>
+        ))}
+      </ol>
+    </section>
+    <section class="arrival">
+      <div class="corridor">
+        <Photo
+          id="A04"
+          alt="Bright corridor with oak doors, a handrail and a green bench"
+          sizes="(max-width: 800px) 90vw, 52vw"
+        />
+      </div>
+      <div class="prose">
+        <h2>Arrival</h2>
+        <p>
+          Check-in is part of the fiction: review your booking reference and clinic name, then open the staff
+          simulation to check yourself in. No real arrival, address or medical paperwork is needed.
+        </p>
+        <h2>Accessibility</h2>
+        <p>
+          The demonstration is designed for readable text, keyboard navigation and responsive booking. What
+          was checked, and what was not, is listed on the <a href="/accessibility">accessibility page</a>.
+        </p>
+      </div>
+    </section>
+  </div>
+  <BookingBand
+    title="Ready to try it?"
+    text="A complete demo booking takes four short steps and no personal details."
+    href="/book"
+    action="Book a demo appointment"
+  />
+</Site>
+
+<style>
+  .top {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 6%;
+    align-items: center;
+    padding-top: 42px;
+  }
+  .lede {
+    margin-top: 28px;
+  }
+  .lounge {
+    height: clamp(440px, 42vw, 620px);
+    overflow: hidden;
+  }
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 28px;
+    margin-top: 44px;
+    counter-reset: step;
+  }
+  .steps li {
+    padding-top: 20px;
+    border-top: 1px solid var(--primary);
+    counter-increment: step;
+  }
+  .steps li::before {
+    content: counter(step);
+    display: block;
+    margin-bottom: 18px;
+    color: var(--primary);
+    font-family: var(--serif);
+    font-size: 48px;
+    line-height: 1;
+  }
+  .steps p {
+    margin-top: 8px;
+  }
+  .arrival {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 7%;
+    align-items: center;
+    padding-bottom: clamp(56px, 7.6vw, 110px);
+  }
+  .corridor {
+    aspect-ratio: 3 / 2;
+    overflow: hidden;
+  }
+  @media (max-width: 1050px) {
+    .steps {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  @media (max-width: 800px) {
+    .top,
+    .arrival {
+      grid-template-columns: 1fr;
+      gap: 32px;
+    }
+    .lounge {
+      height: auto;
+      aspect-ratio: 1.15;
+    }
+  }
+  @media (max-width: 560px) {
+    .steps {
+      grid-template-columns: 1fr;
+    }
+    .steps li {
+      display: grid;
+      grid-template-columns: 52px 1fr;
+    }
+    .steps li::before {
+      grid-row: span 2;
+    }
+  }
+</style>

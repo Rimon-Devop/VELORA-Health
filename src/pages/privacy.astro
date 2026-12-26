@@ -1,0 +1,36 @@
+---
+import Text from '@/layouts/Text.astro';
+---
+
+<Text
+  title="Privacy"
+  description="What the VELORA demo stores, for how long, and what it never asks for."
+  intro="This independent portfolio demo uses synthetic profiles and session-scoped administrative records. Do not submit real personal or medical information."
+>
+  <h2>What is stored</h2>
+  <p>
+    When you start a demo, the server creates a private workspace with example schedules, synthetic profiles
+    and the demo appointments you make. Nothing in it describes a real person, and no screen has a free-text
+    field for one.
+  </p>
+  <h2>The cookie</h2>
+  <p>
+    One strictly necessary cookie links your browser to that workspace. It holds a random token, cannot be
+    read by scripts, and the database keeps only a hash of it. Authorized staff who sign in receive a separate
+    session cookie. There are no analytics, advertising or third-party cookies.
+  </p>
+  <h2>How long it lasts</h2>
+  <p>
+    A workspace expires 24 hours after it starts. Expired workspaces and everything in them are deleted by a
+    scheduled clean-up. You can delete yours sooner from <a href="/demo">the demo page</a>.
+  </p>
+  <h2>Abuse limits</h2>
+  <p>
+    To limit automated use, the server counts requests per network address. It stores a keyed hash of the
+    address, not the address itself, and removes the counters within a day.
+  </p>
+  <h2>Messages</h2>
+  <p>
+    No email, SMS or push message is ever sent. Notifications exist only as previews inside your workspace.
+  </p>
+</Text>

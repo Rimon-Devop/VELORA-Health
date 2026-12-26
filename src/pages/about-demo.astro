@@ -1,0 +1,90 @@
+---
+import Icon from '@/components/Icon.astro';
+import Photo from '@/components/Photo.astro';
+import Site from '@/layouts/Site.astro';
+---
+
+<Site
+  title="About this concept"
+  description="VELORA Health is an original healthcare product concept by Sikder Creative Agency. The clinic is fictional."
+>
+  <div class="wrap">
+    <header class="page-head">
+      <h1 class="display-1">
+        A clinic that <em>does not exist.</em>
+      </h1>
+      <p class="lede">
+        An original healthcare product concept created by Sikder Creative Agency, exploring how accessible
+        public information and appointment administration can work together.
+      </p>
+    </header>
+  </div>
+  <div class="detail">
+    <Photo id="A14" alt="Corner of a limestone counter meeting vertical oak slats" sizes="100vw" priority />
+  </div>
+  <div class="wrap layout">
+    <div class="prose">
+      <h2>What is fictional</h2>
+      <p>
+        All practitioner names, locations and appointment records are fictional. The photographs, including
+        the practitioner portraits, are AI-generated images made for this concept. They do not show real
+        people or places.
+      </p>
+      <h2>What is real</h2>
+      <p>
+        The booking engine. Times are read from a PostgreSQL database, a confirmation is only shown after the
+        booking is committed, and two people cannot take the same slot. The staff simulation works on those
+        same records.
+      </p>
+      <h2>What it is not</h2>
+      <p>
+        It is not a medical service, a patient record system or a compliance claim. It does not diagnose,
+        advise, take payments or send messages. A real clinic would need its own legal, privacy and security
+        review.
+      </p>
+      <h2>Who made it</h2>
+      <p>
+        VELORA Health is an independent portfolio project by Noor Sikder Rimon at Sikder Creative Agency. It
+        was not commissioned by a healthcare client.
+      </p>
+    </div>
+    <aside>
+      <h2 class="display-3">See it working</h2>
+      <p>The guided demo walks through a booking from both sides in a few minutes.</p>
+      <a class="btn" href="/demo">
+        Open the guided demo <Icon name="arrow-right" />
+      </a>
+      <a class="text-link" href="https://github.com/Rimon-Devop/VELORA-Health">
+        Source code on GitHub
+      </a>
+    </aside>
+  </div>
+</Site>
+
+<style>
+  .detail {
+    height: clamp(240px, 34vw, 500px);
+    overflow: hidden;
+  }
+  .layout {
+    display: grid;
+    grid-template-columns: 1.3fr 0.7fr;
+    gap: 8%;
+    align-items: start;
+    padding-block: 72px 110px;
+  }
+  aside {
+    display: grid;
+    justify-items: start;
+    gap: 14px;
+    padding: 30px;
+    background: var(--soft-green);
+  }
+  @media (max-width: 800px) {
+    .layout {
+      grid-template-columns: 1fr;
+      gap: 44px;
+      padding-block: 48px 72px;
+    }
+  }
+</style>

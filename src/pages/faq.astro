@@ -1,0 +1,78 @@
+---
+import FaqList from '@/components/FaqList.astro';
+import { faq } from '@/data/faq';
+import Site from '@/layouts/Site.astro';
+---
+
+<Site title="FAQ" description="Short answers about how the fictional VELORA booking demo works.">
+  <div class="wrap layout">
+    <header>
+      <h1 class="display-1">Here to help.</h1>
+      <p class="lede">Answers about the demo's appointment experience.</p>
+      <form class="search" role="search" data-faq-search hidden>
+        <label for="faq-q">Search the answers</label>
+        <input id="faq-q" type="search" autocomplete="off" />
+        <p role="status" data-faq-status></p>
+      </form>
+    </header>
+    <div>
+      <FaqList items={faq} openFirst />
+      <p class="none" data-faq-none hidden>
+        No answers match that search. Try “reschedule”, “email” or “location”, or see
+        <a href="/contact">help with the demo</a>.
+      </p>
+    </div>
+  </div>
+</Site>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('[data-faq-search]');
+  const items = [...document.querySelectorAll<HTMLDetailsElement>('.accordion details')];
+  const status = document.querySelector('[data-faq-status]');
+  const none = document.querySelector<HTMLElement>('[data-faq-none]');
+  if (form && status && none) {
+    form.hidden = false;
+    form.addEventListener('submit', (event) => event.preventDefault());
+    form.querySelector('input')?.addEventListener('input', (event) => {
+      const words = (event.target as HTMLInputElement).value.toLowerCase().split(/\s+/).filter(Boolean);
+      let shown = 0;
+      for (const item of items) {
+        const text = item.textContent?.toLowerCase() ?? '';
+        item.hidden = !words.every((word) => text.includes(word));
+        if (!item.hidden) shown += 1;
+      }
+      none.hidden = shown > 0;
+      status.textContent = words.length ? `${shown} of ${items.length} answers shown` : '';
+    });
+  }
+  const linked = items.find((item) => `#${item.id}` === location.hash);
+  if (linked) linked.open = true;
+</script>
+
+<style>
+  .layout {
+    display: grid;
+    grid-template-columns: 0.85fr 1.15fr;
+    gap: 8%;
+    align-items: start;
+    padding-block: clamp(40px, 5vw, 76px) 120px;
+  }
+  .lede {
+    margin: 24px 0 32px;
+  }
+  .search p {
+    min-height: 26px;
+    margin-top: 8px;
+    font-size: 14px;
+  }
+  .none {
+    padding: 24px 0;
+  }
+  @media (max-width: 800px) {
+    .layout {
+      grid-template-columns: 1fr;
+      gap: 24px;
+      padding-bottom: 72px;
+    }
+  }
+</style>

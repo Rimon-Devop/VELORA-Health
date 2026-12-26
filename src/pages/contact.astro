@@ -1,0 +1,96 @@
+---
+import Icon from '@/components/Icon.astro';
+import Site from '@/layouts/Site.astro';
+
+const topics = [
+  {
+    id: 'move',
+    label: 'I want to move or cancel a demo appointment',
+    text: 'Open your appointment in the same browser you booked with. You can choose a new time or cancel from there.',
+    href: '/appointment/manage',
+    action: 'Manage demo appointment',
+  },
+  {
+    id: 'expired',
+    label: 'My demo session has expired',
+    text: 'Workspaces are deleted 24 hours after they start. Start a new one to get fresh example times.',
+    href: '/demo',
+    action: 'Start a new demo',
+  },
+  {
+    id: 'staff',
+    label: 'I want to see the clinic side',
+    text: 'The staff simulation shows the calendar, queue and activity for your own workspace.',
+    href: '/staff',
+    action: 'Open staff simulation',
+  },
+  {
+    id: 'times',
+    label: 'I cannot find a time',
+    text: 'Try “First available practitioner”, or the other clinic if the department runs there too.',
+    href: '/book',
+    action: 'View available times',
+  },
+  {
+    id: 'medical',
+    label: 'I have a medical question',
+    text: 'VELORA Health is fictional and cannot help with health concerns. Please contact a real healthcare professional or your local emergency number.',
+    href: '/about-demo',
+    action: 'About this concept',
+  },
+];
+---
+
+<Site title="Help with the demo" description="Pick a topic for help using the fictional VELORA booking demo.">
+  <div class="wrap layout">
+    <header>
+      <h1 class="display-1">
+        Need help with <em>the demo?</em>
+      </h1>
+      <p class="lede">
+        There is no clinic behind this page, so there is no phone number, email address or message form. Pick
+        a topic and we will point you to the right place.
+      </p>
+    </header>
+    <div class="accordion">
+      {topics.map((topic) => (
+        <details name="topic">
+          <summary>{topic.label}</summary>
+          <p>{topic.text}</p>
+          <a class="btn btn--outline btn--small" href={topic.href}>
+            {topic.action} <Icon name="arrow-right" />
+          </a>
+        </details>
+      ))}
+      <a class="text-link more" href="/faq">
+        Read all questions and answers <Icon name="arrow-right" />
+      </a>
+    </div>
+  </div>
+</Site>
+
+<style>
+  .layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8%;
+    align-items: start;
+    padding-block: clamp(40px, 5vw, 76px) 120px;
+  }
+  .lede {
+    margin-top: 26px;
+  }
+  details .btn {
+    margin-bottom: 24px;
+  }
+  .more {
+    margin-top: 20px;
+  }
+  @media (max-width: 800px) {
+    .layout {
+      grid-template-columns: 1fr;
+      gap: 36px;
+      padding-bottom: 72px;
+    }
+  }
+</style>
