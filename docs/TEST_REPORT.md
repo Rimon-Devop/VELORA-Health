@@ -43,6 +43,8 @@ The browser edition runs the same tests, except the 9 that need HTTP responses, 
 - The scheduled job, triggered by hand in the local Workers runtime.
 - Local rate limiting answered 429 after repeated test runs.
 
+- The live GitHub Pages site, 26 December 2026, Chromium at desktop and emulated phone size: a booking was made and appeared in the staff simulation, 12 more pages opened, and there were no errors. The first times appeared after about 6 seconds, including the database download.
+
 ## Performance in the lab
 
 Median of two runs, cache off, local server. These are not measurements of a deployed site. “Interaction” is the slowest tested event, an indication for INP.
@@ -71,7 +73,7 @@ Phone means 390 px, four times slower CPU, 1.6 Mbit/s and 150 ms delay.
 
 ## Not tested
 
-- The hosted version on Cloudflare and Supabase, a real network, or production load.
+- The hosted version on Cloudflare and Supabase, or production load.
 - Supabase Auth and the Supabase pooler. The login call was tested with a simulated answer.
 - A screen reader, people who use assistive technology, or a physical phone.
 - An independent security or accessibility review.

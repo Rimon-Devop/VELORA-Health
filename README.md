@@ -23,7 +23,7 @@ Start with the guided demo at `/demo`.
 
 ## Live site
 
-The site is prepared for GitHub Pages at **<https://rimon-devop.github.io/VELORA-Health/>**. The files that Pages serves are in the root folder of this repository. This edition has no server: the same API code and the same PostgreSQL schema run inside the visitor's browser, through [PGlite](https://pglite.dev). Bookings, the staff simulation and the waiting list work, and the data never leaves that browser. Only the sign-in for authorized staff is switched off.
+The site is live on GitHub Pages at **<https://rimon-devop.github.io/VELORA-Health/>**. The files that Pages serves are in the root folder of this repository. This edition has no server: the same API code and the same PostgreSQL schema run inside the visitor's browser, through [PGlite](https://pglite.dev). Bookings, the staff simulation and the waiting list work, and the data never leaves that browser. Only the sign-in for authorized staff is switched off.
 
 ## Built with
 

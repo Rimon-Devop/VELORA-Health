@@ -4,7 +4,7 @@
 - **Repository:** Rimon-Devop/VELORA-Health
 - **Branch:** `main`
 - **Current commit:** the latest commit (`git log -1`)
-- **Deployment:** the browser edition is ready for GitHub Pages from `main`, `/ (root)`. The hosted version is not deployed
+- **Deployment:** the browser edition is live at <https://rimon-devop.github.io/VELORA-Health/>. The hosted version is not deployed
 
 ## Phases
 
@@ -29,14 +29,13 @@ All 22 supplied images decode and are in use as AVIF and WebP. A01 and A03 are 1
 
 ## Needs the owner
 
-1. Switch on GitHub Pages, see [DEPLOYMENT.md](DEPLOYMENT.md).
-2. Optional: create a Cloudflare and a Supabase account for the hosted version.
-3. Record the walkthrough from [WALKTHROUGH.md](WALKTHROUGH.md).
-4. Optional: supply larger versions of A01 and A03.
+1. Optional: create a Cloudflare and a Supabase account for the hosted version, see [DEPLOYMENT.md](DEPLOYMENT.md).
+2. Record the walkthrough from [WALKTHROUGH.md](WALKTHROUGH.md).
+3. Optional: supply larger versions of A01 and A03.
 
 ## Next task
 
-After deployment, run the checks in step 4 of the deployment guide and measure performance on the live address. To continue locally:
+Measure performance on the live address. After deploying the hosted version, run the checks in step 4 of its guide. To continue locally:
 
 ```bash
 npm ci && npm run db:start && npm run setup && npm run dev
