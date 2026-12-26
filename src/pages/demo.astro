@@ -1,0 +1,151 @@
+---
+import DemoGuide from '@/features/DemoGuide';
+import Site from '@/layouts/Site.astro';
+import '@/styles/app.css';
+
+const steps = [
+  {
+    title: 'Book as a visitor',
+    text: 'Pick a department, a practitioner and a free time. The confirmation only appears once the booking is stored.',
+    href: '/book',
+    link: 'Book a demo appointment',
+  },
+  {
+    title: 'Find it at the front desk',
+    text: 'The staff simulation opens the same workspace. Your booking is on the overview and in the calendar.',
+    href: '/staff',
+    link: 'Open staff simulation',
+  },
+  {
+    title: 'Check yourself in',
+    text: 'Open your appointment, check it in and mark it completed. Every change is added to its history.',
+    href: '/staff/appointments',
+    link: 'Open the appointment queue',
+  },
+  {
+    title: 'Look at the messages',
+    text: 'Confirmations and reminders are previews. One is set to fail, so you can follow the retries and fix it by hand.',
+    href: '/staff/activity',
+    link: 'Open notification activity',
+  },
+  {
+    title: 'See what the visitor sees',
+    text: 'Go back to your appointments. The new status is there. Make a second booking to try moving or cancelling one.',
+    href: '/appointment/manage',
+    link: 'View your demo appointments',
+  },
+];
+---
+
+<Site title="Guided demo" description="Follow one fictional booking from both sides in five short steps.">
+  <div class="wrap">
+    <header class="page-head">
+      <h1 class="display-1">
+        One booking,
+        <br />
+        <em>both sides.</em>
+      </h1>
+      <p class="lede">
+        Follow a fictional appointment from the visitor’s choice to the clinic’s front desk. It takes about
+        three minutes.
+      </p>
+    </header>
+    <div class="guide">
+      <ol>
+        {steps.map((step) => (
+          <li>
+            <h2 class="display-3">{step.title}</h2>
+            <p>{step.text}</p>
+            <a class="text-link" href={step.href}>
+              {step.link}
+            </a>
+          </li>
+        ))}
+      </ol>
+      <div class="workspace">
+        <DemoGuide client:load />
+        <p class="small">
+          A workspace is private to this browser and uses made-up profiles only. It gives no access to the
+          authorized staff area.
+        </p>
+      </div>
+    </div>
+  </div>
+</Site>
+
+<style>
+  .guide {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 400px;
+    align-items: start;
+    gap: 6vw;
+    padding-bottom: 110px;
+  }
+  ol {
+    padding: 0;
+    list-style: none;
+    counter-reset: step;
+    border-top: 1px solid var(--line);
+  }
+  li {
+    position: relative;
+    padding: 26px 0 20px 76px;
+    border-bottom: 1px solid var(--line);
+    counter-increment: step;
+  }
+  li::before {
+    content: counter(step);
+    position: absolute;
+    left: 6px;
+    top: 14px;
+    color: var(--primary);
+    font: 400 50px/1 var(--serif);
+  }
+  li p {
+    max-width: 54ch;
+    margin-top: 8px;
+  }
+  .workspace {
+    position: sticky;
+    top: 24px;
+    padding: 28px;
+    background: var(--soft-green);
+  }
+  .workspace :global(h2) {
+    margin-bottom: 12px;
+    font-size: 34px;
+  }
+  .workspace :global(.btn) {
+    margin-top: 18px;
+  }
+  .workspace :global(.booking-actions .btn) {
+    margin-top: 0;
+  }
+  .workspace :global(.booking-actions) {
+    margin-top: 20px;
+  }
+  .small {
+    margin-top: 22px;
+    padding-top: 18px;
+    border-top: 1px solid #bfcabb;
+    font-size: 14px;
+  }
+  @media (max-width: 1000px) {
+    .guide {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 40px;
+    }
+    .workspace {
+      position: static;
+      grid-row: 1;
+    }
+  }
+  @media (max-width: 430px) {
+    li {
+      padding-left: 52px;
+    }
+    li::before {
+      font-size: 40px;
+    }
+  }
+</style>
